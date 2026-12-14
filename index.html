@@ -59,7 +59,7 @@ body.nohud #hideBtn{display:none!important}
 <small>WASD to move, mouse to aim, click to shoot, E for auto fire, 1–8 to upgrade, Z/X/C/V for quick chat. On touch, drag left side to move and right side to shoot.</small>
 </div></div>
 <button id="chBtn" hidden style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 10px;font-size:12px;z-index:2">Shape spawn chances</button>
-<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank, including AIs. Has 4 Square Sentry turrets on its corners that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Never Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon shoots rainbow bullets for 2× damage.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
+<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank, including AIs. Has 4 basic turrets on its corners (same barrel size as a Basic tank) that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon or Rainbow Square Destroyer shoots rainbow bullets for 2× damage.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
 <div id="pop" hidden style="position:fixed;inset:0;z-index:3;background:#000a;display:flex;overflow-y:auto"><div style="background:var(--card);border-radius:14px;padding:14px;width:min(440px,92vw);box-sizing:border-box;text-align:center;margin:auto"><b>Tanks</b><div id="strip" style="display:flex;gap:10px;overflow-x:auto;touch-action:pan-x;margin:10px 0"></div><button id="closePop">Close</button></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
@@ -1190,7 +1190,7 @@ function update(dt){
     const add=(chance,...kind)=>{
       if(Math.random()<chance&&shapes.length<700){
         const s=newShape(...kind);
-        if(!s.boss&&Math.random()<1/30){s.rainbow=true;s.hp*=2;s.max=s.hp}
+        if(Math.random()<1/30){s.rainbow=true;s.hp*=2;s.max=s.hp}
         shapes.push(s);
       }
     };
@@ -1238,7 +1238,7 @@ function update(dt){
       if(s.tcd[k]>0||Math.hypot(foe.x-cx,foe.y-cy)>700)continue;
       s.tcd[k]=.55;s.tk[k]=1;
       const aa=a+rnd(-.03,.03),v=380/Math.sqrt(sg);
-      bullets.push({sentry:true,ownerShape:s,p:0,r:9*sg,o:s.owner,x:cx+Math.cos(aa)*R*1.8*sg,y:cy+Math.sin(aa)*R*1.8*sg,vx:Math.cos(aa)*v,vy:Math.sin(aa)*v,dmg:12*sg,pen:20*sg,life:1.8,hits:new Set()});
+      bullets.push({sentry:true,rainbow:!!s.rainbow,ownerShape:s,p:0,r:9*sg,o:s.owner,x:cx+Math.cos(aa)*R*1.8*sg,y:cy+Math.sin(aa)*R*1.8*sg,vx:Math.cos(aa)*v,vy:Math.sin(aa)*v,dmg:(s.rainbow?24:12)*sg,pen:20*sg,life:1.8,hits:new Set()});
     }
   }
   for(const s of shapes)if(s.oct){
@@ -1435,7 +1435,6 @@ function draw(){
     if(s.sentry){g.save();g.translate(s.x,s.y);g.rotate(s.a||0);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=3;const bk=-(s.kick||0)*7;g.fillRect(bk,-4,r*1.9,8);g.strokeRect(bk,-4,r*1.9,8);g.restore()}
     const fl=s.rainbow&&!(s.hit>0)?rainbowFill(s.x,s.y,r):null,ln=s.rainbow?`hsl(${time*80%360},85%,30%)`:null,C=(f,l)=>[s.hit>0?'#fff':fl||f,ln||l];
     if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
-    if(s.boss)for(let k=0;k<4;k++)square(s.x+(k%2?1:-1)*r,s.y+(k<2?-1:1)*r,R*.5*shapeGrowth(s),s.hit>0?'#fff':'#ffd93b','#a88a0c');
     bar(s.x-r-3,s.y+r+4,r*2+6,4,s.hp/((s.max||1)*shapeGrowth(s)),'#5fd07a');
   }
   for(const b of bullets){
@@ -1993,4 +1992,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden)spin(now);requestAnimationFrame(loop);
 });
-                 </script>
+  </script>
