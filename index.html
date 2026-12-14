@@ -17,9 +17,6 @@ canvas{display:block}
 #ups.mob~#evo,#ups.mob~#evo2{top:calc(168px + env(safe-area-inset-top,0px))}
 #ups.mob{top:calc(46px + env(safe-area-inset-top,0px));bottom:auto;grid-template-columns:1fr 1fr;width:270px}
 #setBtn,#settings{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0px));padding:5px 10px;font-size:12px;z-index:2}
-#brainList{max-height:40vh;overflow-y:auto;font:12px system-ui;text-align:left;margin-top:8px;max-width:330px}
-#brainList div{padding:3px 0;border-top:1px solid rgba(0,0,0,.12)}
-#brainList small{display:block;opacity:.75}
 #settings{top:calc(44px + env(safe-area-inset-top,0px));background:var(--card);border-radius:10px;padding:10px;z-index:3}
 #menu{position:fixed;inset:0;display:flex;overflow-y:auto;touch-action:pan-y;text-align:center;background:#0006}
 #box{background:var(--card);padding:28px;border-radius:14px;display:grid;gap:12px;width:min(300px,80vw);margin:auto;box-sizing:content-box}
@@ -47,7 +44,7 @@ body.nohud #hideBtn{display:none!important}
 <button id="leaveBtn" hidden>🚪 Leave</button>
 <button id="hideBtn" hidden>Hide UI</button>
 <div id="chatUI" hidden><button id="chatBtn">💬 Chat</button><div id="chatRow" hidden></div><div id="pickRow" hidden></div></div>
-<div id="settings" hidden><button id="mobBtn">Mobile controls: Off</button> <button id="brainBtn">Bot brains</button><div id="brainList" hidden></div></div>
+<div id="settings" hidden><button id="mobBtn">Mobile controls: Off</button></div>
 <div id="evo2" hidden><b>Tier 2 tank choices unlocked!</b><div><button id="trebleBtn"></button><button id="stay2Btn"></button><button id="stormBtn"></button><button id="stay3Btn"></button><button id="ultraBtn"></button><button id="dtractBtn"></button><button id="stay4Btn"></button><button id="demoBtn"></button><button id="stay5Btn"></button><button id="dsawBtn"></button><button id="stay6Btn"></button><button id="dbackBtn"></button><button id="dasherBtn"></button><button id="stay7Btn"></button></div></div>
 <div id="evo" hidden><b>Tier 1 tank choices unlocked!</b><div><button id="twinBtn"></button><button id="wreckBtn"></button><button id="spikeBtn"></button><button id="attractBtn"></button><button id="rangBtn"></button><button id="sawBtn"></button><button id="backBtn"></button><button id="stayBtn"></button></div></div>
 <div id="menu"><div id="box">
@@ -1548,18 +1545,6 @@ $('stayBtn').onclick=()=>{$('stayBtn').blur();choose(false)};
 let mobile=false;
 const stickAt=s=>[s==='l'?90:innerWidth-90,innerHeight-150];
 $('setBtn').onclick=()=>{$('chatRow').hidden=true;$('pickRow').hidden=true;$('settings').hidden=!$('settings').hidden;$('setBtn').blur()};
-$('brainBtn').onclick=()=>{   // names saved on this device with skill level and the tricks each bot has learned
-  const box=$('brainList');box.hidden=!box.hidden;$('brainBtn').blur();
-  if(box.hidden)return;
-  const list=Object.entries(brain).sort((a,b)=>(b[1].exp||0)-(a[1].exp||0)).slice(0,25);
-  box.innerHTML='';
-  if(!list.length){box.textContent='No bots have been saved yet.';return}
-  for(const[n,b]of list){
-    const d=document.createElement('div'),tr=Object.entries(b.tricks||{}).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(', ');
-    d.textContent=`${n} · skill ${Math.round((b.skill||0)*100)}% · ${b.kills||0} kills / ${b.deaths||0} deaths`;
-    const sm=document.createElement('small');sm.textContent=tr?'tricks: '+tr:'no tricks learned yet';d.appendChild(sm);box.appendChild(d);
-  }
-};
 $('mobBtn').onclick=()=>{
   mobile=!mobile;delete touch.l;delete touch.r;mouse.down=false;
   $('mobBtn').textContent='Mobile controls: '+(mobile?'On':'Off');
@@ -1968,4 +1953,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden)spin(now);requestAnimationFrame(loop);
 });
-</script>
+             </script>
