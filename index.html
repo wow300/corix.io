@@ -1511,6 +1511,7 @@ function draw(){
 
 function start(){
   const name=$('name').value.trim()||'Player';
+  try{localStorage.setItem('corix-name',$('name').value.trim())}catch(e){}
   const back=playerSeen.has(name);
   playerSeen.add(name);
   claimName(name);
@@ -1552,6 +1553,7 @@ $('mobBtn').onclick=()=>{
 };
 $('play').onclick=start;
 $('name').onkeydown=e=>{if(e.key==='Enter')start()};
+$('name').oninput=()=>{try{localStorage.setItem('corix-name',$('name').value.trim())}catch(e){}};
 onkeydown=e=>{
   if(!$('pop').hidden){
     if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();$('strip').scrollBy({left:e.code==='ArrowLeft'?-190:190,behavior:'smooth'})}
@@ -1939,6 +1941,7 @@ if(maze2.resetAt-Date.now()>7200e3)maze2.resetAt=Date.now()+7200e3;
 if(maze && maze.resetAt-Date.now()>3600e3) maze.resetAt = Date.now()+3600e3;
 {const chosen=mode;for(const m of MODES.filter(x=>x!==chosen).concat(chosen)){mode=m;loadWorld();live[m]=grab()}}
 paint();tick();updateCounts();
+try{const sn=localStorage.getItem('corix-name');if(sn)$('name').value=sn}catch(e){}
 if(me&&tanks.includes(me)){$('name').value=me.name;$('menu').hidden=true;$('ups').hidden=false;$('setBtn').hidden=false;$('leaveBtn').hidden=false;$('hideBtn').hidden=false;$('chatUI').hidden=false;$('chBtn').hidden=false;auto=false;ui();updateCounts()}
 for(const[id,m]of MODE_BTNS)$(id).onclick=()=>{if(m!==mode){live[mode]=grab();me=null;put(m,live[m]);paint();persist();updateCounts();}};
 setInterval(()=>{tick();persist();},1000);
@@ -1953,4 +1956,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden)spin(now);requestAnimationFrame(loop);
 });
-             </script>
+    </script>
