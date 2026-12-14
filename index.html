@@ -45,7 +45,7 @@ body.nohud #hideBtn{display:none!important}
 <button id="hideBtn" hidden>Hide UI</button>
 <div id="chatUI" hidden><button id="chatBtn">💬 Chat</button><div id="chatRow" hidden></div><div id="pickRow" hidden></div></div>
 <div id="settings" hidden><button id="mobBtn">Mobile controls: Off</button></div>
-<div id="evo2" hidden><b>Tier 2 tank choices unlocked!</b><div><button id="trebleBtn"></button><button id="stay2Btn"></button><button id="stormBtn"></button><button id="stay3Btn"></button><button id="ultraBtn"></button><button id="dtractBtn"></button><button id="stay4Btn"></button><button id="demoBtn"></button><button id="stay5Btn"></button><button id="dsawBtn"></button><button id="stay6Btn"></button><button id="dbackBtn"></button><button id="dasherBtn"></button><button id="stay7Btn"></button></div></div>
+<div id="evo2" hidden><b>Tier 2 tank choices unlocked!</b><div><button id="trebleBtn"></button><button id="stay2Btn"></button><button id="stormBtn"></button><button id="stay3Btn"></button><button id="ultraBtn"></button><button id="dtractBtn"></button><button id="stay4Btn"></button><button id="demoBtn"></button><button id="stay5Btn"></button><button id="dsawBtn"></button><button id="stay6Btn"></button><button id="dbackBtn"></button><button id="dasherBtn"></button><button id="stay7Btn"></button><button id="drangBtn"></button><button id="stay8Btn"></button></div></div>
 <div id="evo" hidden><b>Tier 1 tank choices unlocked!</b><div><button id="twinBtn"></button><button id="wreckBtn"></button><button id="spikeBtn"></button><button id="attractBtn"></button><button id="rangBtn"></button><button id="sawBtn"></button><button id="backBtn"></button><button id="stayBtn"></button></div></div>
 <div id="menu"><div id="box">
 <h1>corix.io</h1>
@@ -544,7 +544,7 @@ function social(t){
     });
   }
 }
-const fadeTank=t=>ghosts.push({x:t.x,y:t.y,r:R,ang:t.a,sc:gs(t)*sizeMul(t),saw:t.saw,dsaw:t.dsaw,sawAngle:t.sawAngle,twin:t.twin,treble:t.treble,wreck:t.wreck,demo:t.demo,spike:t.spike,storm:t.storm,attract:t.attract,ultra:t.ultra,dtract:t.dtract,rang:t.rang,back:t.back,dback:t.dback,dasher:t.dasher,f:t===me?'#8b6ae8':'#ee8a3c',l:t===me?'#4d369a':'#a8561b',a:1});
+const fadeTank=t=>ghosts.push({x:t.x,y:t.y,r:R,ang:t.a,sc:gs(t)*sizeMul(t),saw:t.saw,dsaw:t.dsaw,sawAngle:t.sawAngle,twin:t.twin,treble:t.treble,wreck:t.wreck,demo:t.demo,spike:t.spike,storm:t.storm,attract:t.attract,ultra:t.ultra,dtract:t.dtract,rang:t.rang,drang:t.drang,back:t.back,dback:t.dback,dasher:t.dasher,f:t===me?'#8b6ae8':'#ee8a3c',l:t===me?'#4d369a':'#a8561b',a:1});
 function join(quiet){   // quiet = a replacement for a tank that died, so no announcement
   const used=usedNames(),old=gone.filter(n=>!used.has(n.toLowerCase()));
   const back=old.length&&Math.random()<.5,n=back?pick(old):freshName();
@@ -642,13 +642,15 @@ function upgrade(t,i){
 }
 function ui(){
   $('evo').hidden=!(me.lvl>=15&&!me.chosen);
-  $('evo2').hidden=!(me.lvl>=30&&(me.twin||me.spike||me.attract||me.wreck||me.saw||me.back)&&!me.chosen2);
+  $('evo2').hidden=!(me.lvl>=30&&(me.twin||me.spike||me.attract||me.wreck||me.saw||me.back||me.rang)&&!me.chosen2);
   for(const id of['trebleBtn','stay2Btn'])$(id).hidden=!me.twin;
   for(const id of['stormBtn','stay3Btn'])$(id).hidden=!me.spike;
   for(const id of['demoBtn','stay5Btn'])$(id).hidden=!me.wreck;
   for(const id of['dsawBtn','stay6Btn'])$(id).hidden=!me.saw;
   for(const id of['dbackBtn','dasherBtn'])$(id).hidden=!(me.back||me.twin);
   $('stay7Btn').hidden=!me.back;
+  $('drangBtn').hidden=!(me.rang||me.twin);
+  $('stay8Btn').hidden=!me.rang;
   for(const id of['ultraBtn','dtractBtn','stay4Btn'])$(id).hidden=!me.attract;
   [...$('ups').children].forEach((b,i)=>{
     const isSawDmg = me.saw && i === 0;
@@ -736,7 +738,7 @@ function shoot(t){
   }
   for(const ba of t.back?[0,Math.PI]:[0]){
   const a=t.a+ba+rnd(-.03,.03),v=bspd(t)*(t.demo?.55:t.wreck?.7:t.spike?.85:1);
-  for(const off of t.treble?[-14.5*gsc,0,14.5*gsc]:t.twin||t.dback||(t.dasher&&ba)?[-11*gsc,11*gsc]:[0])bullets.push({p:t.s[4],r:(t.treble?7:t.demo?19:t.wreck?13.5:9)*gsc,o:t,x:sx+Math.cos(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)-Math.sin(a)*off,y:sy+Math.sin(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)+Math.cos(a)*off,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:12*(1+.22*t.s[0])*(t.demo?2.4:t.wreck?1.5:1)*hd,pen:20*(1+.3*t.s[4])*(t.demo?6:t.wreck?3:1)*gsc,life:t.rang?5:t.spike?1.1:1.8,rang:!!t.rang,boom:!!t.spike,dir:a,ss:bspd(t)*1.5,gsc,hits:new Set()});
+  for(const off of t.treble?[-14.5*gsc,0,14.5*gsc]:t.twin||t.dback||t.drang||(t.dasher&&ba)?[-11*gsc,11*gsc]:[0])bullets.push({p:t.s[4],r:(t.treble?7:t.demo?19:t.wreck?13.5:9)*gsc,o:t,x:sx+Math.cos(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)-Math.sin(a)*off,y:sy+Math.sin(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)+Math.cos(a)*off,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:12*(1+.22*t.s[0])*(t.demo?2.4:t.wreck?1.5:1)*hd,pen:20*(1+.3*t.s[4])*(t.demo?6:t.wreck?3:1)*gsc,life:t.rang?5:t.spike?1.1:1.8,rang:!!t.rang,boom:!!t.spike,dir:a,ss:bspd(t)*1.5,gsc,hits:new Set()});
   }
 }
 
@@ -755,7 +757,7 @@ function think(t,dt){
     while(i<names.length-1&&(r-=sc[i])>0)i++;
     t[names[i]]=true;
   }
-  if(t.lvl>=30&&!t.chosen2&&(t.twin||t.spike||t.attract||t.wreck||(t.saw&&!t.dsaw)||(t.back&&!t.dback&&!t.dasher))&&time>=(t.pick2=t.pick2||time+rnd(3,12))){t.chosen2=true;if(t.twin){t.twin=false;const r=Math.random();if(r<1/3)t.treble=true;else{t.back=true;if(r<2/3)t.dback=true;else t.dasher=true}}else if(t.spike){t.spike=false;t.storm=true}else if(t.wreck){t.demo=true}else if(t.saw){t.dsaw=true}else if(t.back){if(Math.random()<.5)t.dback=true;else t.dasher=true}else{t.attract=false;if(Math.random()<.5)t.ultra=true;else t.dtract=true}}
+  if(t.lvl>=30&&!t.chosen2&&(t.twin||t.spike||t.attract||t.wreck||(t.saw&&!t.dsaw)||(t.back&&!t.dback&&!t.dasher)||(t.rang&&!t.drang))&&time>=(t.pick2=t.pick2||time+rnd(3,12))){t.chosen2=true;if(t.twin){t.twin=false;const r=Math.random();if(r<.25)t.treble=true;else if(r<.5){t.back=true;t.dback=true}else if(r<.75){t.back=true;t.dasher=true}else{t.rang=true;t.drang=true}}else if(t.spike){t.spike=false;t.storm=true}else if(t.wreck){t.demo=true}else if(t.saw){t.dsaw=true}else if(t.rang){t.drang=true}else if(t.back){if(Math.random()<.5)t.dback=true;else t.dasher=true}else{t.attract=false;if(Math.random()<.5)t.ultra=true;else t.dtract=true}}
   t.buyT-=dt;
   if(t.pts&&t.buyT<=0){
     const bias=biasOf(t)||[1,1,1,1,1,1,1,1],hurt=t.hp<maxHp(t)*.45?2:1;
@@ -1293,8 +1295,8 @@ function bubble(s,x,y,a,sc=1){
   g.fillStyle='#262b3a';g.fillText(s,x,t+16);
   g.restore();
 }
-function rangBarrel(c,back){
-  c.beginPath();c.moveTo(-back,0);c.lineTo(28-back,-16);c.lineTo(55-back,0);c.lineTo(28-back,16);c.closePath();c.fill();c.stroke();
+function rangBarrel(c,back,off=0,sc=1){
+  c.beginPath();c.moveTo(-back,off);c.lineTo(28-back,off-16*sc);c.lineTo(55-back,off);c.lineTo(28-back,off+16*sc);c.closePath();c.fill();c.stroke();
 }
 function bshape(k,x,y,r,fill,line,a){
   if(!k)return circle(x,y,r,fill,line,3);
@@ -1427,7 +1429,7 @@ function draw(){
     const r=f.r*(f.r<R?1+(1-f.a)*1.2:1.6-f.a*.6);
     g.save();
     if(f.sc&&f.sc!==1){g.translate(f.x,f.y);g.scale(f.sc,f.sc);g.translate(-f.x,-f.y)}
-    if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle='#9aa0ad';if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
+    if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle='#9aa0ad';if(f.drang){rangBarrel(g,0,-11,.6);rangBarrel(g,0,11,.6)}else if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
     if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
     if(f.saw){
       g.globalAlpha = Math.max(0, f.a);
@@ -1444,7 +1446,7 @@ function draw(){
       g.save();g.translate(t.x,t.y);g.rotate(t.a);
       g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;
       const back=(t.kick||0)*9;
-      if(t.rang)rangBarrel(g,back);else if(t.storm)stormBarrel(g,back,R*2.16);else if(t.spike)spikeBarrel(g,back,R*1.8);else if(t.ultra){g.fillRect(-back,-14,R*2.2,28);g.strokeRect(-back,-14,R*2.2,28)}else if(t.dtract){for(const y of[-22,2]){g.fillRect(-back,y,R*2,20);g.strokeRect(-back,y,R*2,20)}}else if(t.attract){g.fillRect(-back,-12,R*2,24);g.strokeRect(-back,-12,R*2,24)}else for(const y of t.treble?[-21,-6.5,8]:t.twin||t.dback?[-20,2]:[t.demo?-19:t.wreck?-15:-10]){const bh=t.treble?13:t.demo?38:t.wreck?30:t.twin||t.dback?18:20,len=R*(t.demo?2.4:t.wreck?2.1:1.8);g.fillRect(-back,y,len,bh);g.strokeRect(-back,y,len,bh)}if(t.back){g.rotate(Math.PI);for(const y of t.dback||t.dasher?[-20,2]:[-10]){const bh=t.dback||t.dasher?18:20;g.fillRect(-back,y,R*1.8,bh);g.strokeRect(-back,y,R*1.8,bh)}}g.restore();
+      if(t.drang){rangBarrel(g,back,-11,.6);rangBarrel(g,back,11,.6)}else if(t.rang)rangBarrel(g,back);else if(t.storm)stormBarrel(g,back,R*2.16);else if(t.spike)spikeBarrel(g,back,R*1.8);else if(t.ultra){g.fillRect(-back,-14,R*2.2,28);g.strokeRect(-back,-14,R*2.2,28)}else if(t.dtract){for(const y of[-22,2]){g.fillRect(-back,y,R*2,20);g.strokeRect(-back,y,R*2,20)}}else if(t.attract){g.fillRect(-back,-12,R*2,24);g.strokeRect(-back,-12,R*2,24)}else for(const y of t.treble?[-21,-6.5,8]:t.twin||t.dback?[-20,2]:[t.demo?-19:t.wreck?-15:-10]){const bh=t.treble?13:t.demo?38:t.wreck?30:t.twin||t.dback?18:20,len=R*(t.demo?2.4:t.wreck?2.1:1.8);g.fillRect(-back,y,len,bh);g.strokeRect(-back,y,len,bh)}if(t.back){g.rotate(Math.PI);for(const y of t.dback||t.dasher?[-20,2]:[-10]){const bh=t.dback||t.dasher?18:20;g.fillRect(-back,y,R*1.8,bh);g.strokeRect(-back,y,R*1.8,bh)}}g.restore();
     }
     circle(t.x,t.y,R,t.hit>0?'#fff':t===me?'#8b6ae8':'#ee8a3c',t===me?'#4d369a':'#a8561b');if(t.attract||t.ultra)core(g,t.x,t.y,t.a,t===me?'#6a2bd6':'#e8741a',time,t.ultra);if(t.dtract)for(const sg of[-1,1])core(g,t.x-Math.sin(t.a)*sg*9,t.y+Math.cos(t.a)*sg*9,t.a,t===me?'#6a2bd6':'#e8741a',time,false);
     text(t.name,t.x,t.y-R-18,15);text('Lv '+t.lvl,t.x,t.y-R-4,11);
@@ -1494,7 +1496,7 @@ function draw(){
   const bw=Math.min(360,w*.5),bx=!mobile&&w<800?w-bw-8:(w-bw)/2;
   if(!me.chosen)text(me.lvl<15?`Tier 1 tanks unlock at level 15 (${15-me.lvl} to go)`:'Tier 1 tank choices unlocked!',bx+bw/2,h-64,12);
   else if((me.twin||me.spike||me.attract||me.wreck||me.saw||me.back)&&!me.chosen2)text(me.lvl<30?`Tier 2 tanks unlock at level 30 (${30-me.lvl} to go)`:'Tier 2 tank choices unlocked!',bx+bw/2,h-64,12);
-  text(`${me.name}, ${me.dsaw?'Double Saw':me.saw?'Saw':me.dasher?'Dasher':me.dback?'Double Back Shooter':me.back?'Back Shooter':me.rang?'Boomerang':me.dtract?'Doublettractor':me.ultra?'Ultrattractor':me.demo?'Demolisher':me.wreck?'Wrecker':me.storm?'Spikestorm':me.attract?'Attractor':me.spike?'Spikeball':me.treble?'Treble':me.twin?'Twin':'Basic'}`,bx+bw/2,h-44,15);
+  text(`${me.name}, ${me.dsaw?'Double Saw':me.saw?'Saw':me.dasher?'Dasher':me.dback?'Double Back Shooter':me.back?'Back Shooter':me.drang?'Double Boomerang':me.rang?'Boomerang':me.dtract?'Doublettractor':me.ultra?'Ultrattractor':me.demo?'Demolisher':me.wreck?'Wrecker':me.storm?'Spikestorm':me.attract?'Attractor':me.spike?'Spikeball':me.treble?'Treble':me.twin?'Twin':'Basic'}`,bx+bw/2,h-44,15);
   bar(bx,h-34,bw,20,me.xp/need(me.lvl),'#7656d6');
   text(`Level ${me.lvl}   ${Math.floor(me.xp)}/${need(me.lvl)} XP`,bx+bw/2,h-19,13);
   const ty=!$('evo').hidden||!$('evo2').hidden?(mobile?310:190):mobile?180:64;
@@ -1537,6 +1539,8 @@ $('demoBtn').onclick=()=>{$('demoBtn').blur();me.chosen2=true;me.demo=true;ui()}
 $('dsawBtn').onclick=()=>{$('dsawBtn').blur();me.chosen2=true;me.dsaw=true;ui()};
 $('dbackBtn').onclick=()=>{$('dbackBtn').blur();me.chosen2=true;me.twin=false;me.back=true;me.dback=true;ui()};
 $('dasherBtn').onclick=()=>{$('dasherBtn').blur();me.chosen2=true;me.twin=false;me.back=true;me.dasher=true;ui()};
+$('drangBtn').onclick=()=>{$('drangBtn').blur();me.chosen2=true;me.twin=false;me.rang=true;me.drang=true;ui()};
+$('stay8Btn').onclick=()=>{$('stay8Btn').blur();me.chosen2=true;ui()};
 $('stay7Btn').onclick=()=>{$('stay7Btn').blur();me.chosen2=true;ui()};
 $('stay6Btn').onclick=()=>{$('stay6Btn').blur();me.chosen2=true;ui()};
 $('stay5Btn').onclick=()=>{$('stay5Btn').blur();me.chosen2=true;ui()};
@@ -1647,16 +1651,17 @@ const cards=[
   ['Back Shooter',[[-10,20,45],[-10,20,-45]],'Tier 1, level 15. Tank size 1. Same as Basic, but with a second barrel on the back, so it fires forwards and backwards at the same time.'],
   ['Double Back Shooter',[[-20,18,45],[2,18,45],[-20,18,-45],[2,18,-45]],'Tier 2, level 30. Upgrades from Back Shooter or Twin. Tank size 1 and no extra damage: two barrels on the front and two on the back, so it fires 2 bullets forwards and 2 backwards at the same time.'],
   ['Dasher',[[-10,20,45],[-20,18,-45],[2,18,-45]],'Tier 2, level 30. Upgrades from Back Shooter or Twin. Tank size 1 and no extra damage: one barrel on the front and two on the back, so it fires 1 bullet forwards and 2 backwards at the same time.'],
-  ['Doublettractor',[[-22,20,50],[2,20,50]],'Tier 2, level 30. Upgrades from Attractor. Tank size 1, two black hole barrels side by side, and two normal-sized black holes inside. Fires two normal black holes at once.']
+  ['Doublettractor',[[-22,20,50],[2,20,50]],'Tier 2, level 30. Upgrades from Attractor. Tank size 1, two black hole barrels side by side, and two normal-sized black holes inside. Fires two normal black holes at once.'],
+  ['Double Boomerang',[[-11,.6,55,3],[11,.6,55,3]],'Tier 2, level 30. Upgrades from Boomerang or Twin. A mix of Twin and Boomerang: tank size 1, two diamond barrels side by side on the front. Fires 2 diamond bullets at once that fly out and then return to you. Despawns and fades after 5 seconds.']
 ].map(([name,barrels,info],ci,arr)=>{
   const d=document.createElement('div');
   d.style.cssText='flex:0 0 210px;font-size:12px';
-  d.style.order=name==='Doublettractor'?arr.findIndex(c=>c[0]==='Ultrattractor')*2+1:name==='Back Shooter'?13:ci*2;   // shown right after Saw, the last of the other tier 1 tanks
+  d.style.order=name==='Double Boomerang'?23:name==='Doublettractor'?arr.findIndex(c=>c[0]==='Ultrattractor')*2+1:name==='Back Shooter'?13:ci*2;   // shown right after Saw, the last of the other tier 1 tanks
   d.innerHTML=`<canvas width="200" height="200" style="width:200px;height:200px;margin:auto"></canvas><b style="font-size:16px">${name}</b><p>${info}</p>`;
   $('strip').appendChild(d);
   return{x:d.firstChild.getContext('2d'),barrels,core:name==='Attractor'?1:name==='Ultrattractor'?2:name==='Doublettractor'?3:0};
 });
-[['twinBtn',1,'Twin'],['wreckBtn',2,'Wrecker'],['spikeBtn',3,'Spikeball'],['attractBtn',4,'Attractor'],['dtractBtn',15,'Doublettractor'],['rangBtn',5,'Boomerang'],['backBtn',12,'Back Shooter'],['dbackBtn',13,'Double Back Shooter'],['dasherBtn',14,'Dasher'],['stay7Btn',12,'Stay Back Shooter'],['sawBtn',6,'Saw'],['stayBtn',0,'Stay Basic'],['trebleBtn',7,'Treble'],['stay2Btn',1,'Stay Twin'],['stormBtn',8,'Spikestorm'],['stay3Btn',3,'Stay Spikeball'],['ultraBtn',9,'Ultrattractor'],['stay4Btn',4,'Stay Attractor'],['demoBtn',10,'Demolisher'],['stay5Btn',2,'Stay Wrecker'],['dsawBtn',11,'Double Saw'],['stay6Btn',6,'Stay Saw']].forEach(([id,i,label])=>{
+[['twinBtn',1,'Twin'],['wreckBtn',2,'Wrecker'],['spikeBtn',3,'Spikeball'],['attractBtn',4,'Attractor'],['dtractBtn',15,'Doublettractor'],['rangBtn',5,'Boomerang'],['backBtn',12,'Back Shooter'],['dbackBtn',13,'Double Back Shooter'],['dasherBtn',14,'Dasher'],['drangBtn',16,'Double Boomerang'],['stay8Btn',5,'Stay Boomerang'],['stay7Btn',12,'Stay Back Shooter'],['sawBtn',6,'Saw'],['stayBtn',0,'Stay Basic'],['trebleBtn',7,'Treble'],['stay2Btn',1,'Stay Twin'],['stormBtn',8,'Spikestorm'],['stay3Btn',3,'Stay Spikeball'],['ultraBtn',9,'Ultrattractor'],['stay4Btn',4,'Stay Attractor'],['demoBtn',10,'Demolisher'],['stay5Btn',2,'Stay Wrecker'],['dsawBtn',11,'Double Saw'],['stay6Btn',6,'Stay Saw']].forEach(([id,i,label])=>{
   $(id).innerHTML=`<canvas width="200" height="200" style="width:98px;height:98px;margin:auto"></canvas>${label}`;
   cards.push({x:$(id).firstChild.getContext('2d'),barrels:cards[i].barrels,core:cards[i].core});
 });
@@ -1696,7 +1701,7 @@ function spin(now){
     x.save();x.translate(65,65);x.rotate(now/1600);
     x.lineWidth=4;x.fillStyle='#9aa0ad';x.strokeStyle='#666c7a';
     for(const[y,h,len,sp]of barrels){
-      if(sp===3)rangBarrel(x,0);else if(sp===2)stormBarrel(x,0,len);else if(sp)spikeBarrel(x,0,len);else{x.fillRect(0,y,len,h);x.strokeRect(0,y,len,h)}
+      if(sp===3)rangBarrel(x,0,y,h||1);else if(sp===2)stormBarrel(x,0,len);else if(sp)spikeBarrel(x,0,len);else{x.fillRect(0,y,len,h);x.strokeRect(0,y,len,h)}
     }
     x.beginPath();x.arc(0,0,R,0,TAU);x.fillStyle='#8b6ae8';x.fill();x.strokeStyle='#4d369a';x.stroke();if(cr===3){core(x,0,-9,0,'#6a2bd6',now/1000,false);core(x,0,9,0,'#6a2bd6',now/1000,false)}else if(cr)core(x,0,0,0,'#6a2bd6',now/1000,cr===2);x.restore();
   }
@@ -1768,7 +1773,7 @@ function collide(){
     else if(inWall(b.x,b.y,b.r*.6) && !(b.o && b.o.hack))b.pen=0;
   }
 }
-const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel hack back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick'.split(' ');
+const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel hack back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick'.split(' ');
 const SHAPE_KEEP='x y hp max total vx vy hend dec non sentry sq tri pent hex sept oct rainbow a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
