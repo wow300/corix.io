@@ -1768,8 +1768,8 @@ function collide(){
     else if(inWall(b.x,b.y,b.r*.6) && !(b.o && b.o.hack))b.pen=0;
   }
 }
-const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel hack back peaceful pingBase exp kills deaths id vx vy a cd sawAngle'.split(' ');
-const SHAPE_KEEP='x y hp max total vx vy hend dec non sentry sq tri pent hex sept oct rainbow a cd'.split(' ');
+const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel hack back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick'.split(' ');
+const SHAPE_KEEP='x y hp max total vx vy hend dec non sentry sq tri pent hex sept oct rainbow a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
 function put(m,w){mode=m;({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount}=w);useWalls()}
@@ -1847,9 +1847,16 @@ function persist(){
   const pk=(o,keys)=>Object.fromEntries(keys.map(k=>[k,o[k]]));
   for(const m in live){
     const L=live[m],tset=new Set(L.tanks),sIdx=new Map(L.shapes.map((sh,i)=>[sh,i]));
-    const withTicks=(d,o)=>{const q=packTicks(o.ticks,sIdx,tset,L.time);if(q)d.ticks=q;return d};
+    const withTicks=(d,o)=>{
+      const q=packTicks(o.ticks,sIdx,tset,L.time);if(q)d.ticks=q;
+      const bu=(o.bump||0)-L.time,bl=(o.blink||0)-L.time,fx={};   // hit bump / blink timers are absolute times, store what is left
+      if(bu>0)fx.bu=bu;if(bl>0)fx.bl=bl;if(fx.bu||fx.bl)d.fx=fx;
+      return d};
     worlds[m]={
       botCount:L.botCount,
+      ghosts:L.ghosts.filter(g=>g.a>0),
+      feed:L.feed.filter(f=>f.until>L.time).map(f=>({s:f.s,left:f.until-L.time})),
+      gone:L.gone.slice(),
       bots:L.tanks.filter(t=>t.bot).map(t=>withTicks(pk(t,KEEP),t)),
       shapes:L.shapes.map(sh=>withTicks(pk(sh,SHAPE_KEEP),sh)),
       bullets:L.bullets.filter(b=>b.life>0&&b.pen>0).map(b=>packBullet(b,sIdx,tset)),
@@ -1857,7 +1864,7 @@ function persist(){
       player:(m===mode&&me&&tset.has(me))?withTicks(pk(me,KEEP),me):undefined
     };
   }
-  try{localStorage.setItem('corix-save',JSON.stringify({mode,worlds,maze,maze2,at:seen,nextId,playerSeen:[...playerSeen],brain,hackers:[...hackerNames]}))}catch(e){}
+  try{localStorage.setItem('corix-save',JSON.stringify({mode,worlds,maze,maze2,chat:chatLog.map(c=>({n:c.n,s:c.s,age:time-c.at,mine:c.mine})),memo,memoKills,at:seen,nextId,playerSeen:[...playerSeen],brain,hackers:[...hackerNames]}))}catch(e){}
 }
 function useWalls(){
   const mz=mode==='maze'?maze:mode==='growmaze'?maze2:null;
@@ -1904,6 +1911,10 @@ function loadWorld(){
   }
   if(w){
     const rv=mkResolver(tanks,shapes);
+    for(const[o,d]of pairs){if(d.hit!==undefined)o.hit=d.hit;if(d.fx){if(d.fx.bu)o.bump=time+d.fx.bu;if(d.fx.bl)o.blink=time+d.fx.bl}}
+    if(w.ghosts)ghosts=w.ghosts.map(g=>({...g}));
+    if(w.feed)feed=w.feed.map(f=>({s:f.s,until:time+f.left}));
+    if(w.gone)gone=w.gone.slice();
     for(const[o,d]of pairs)if(d.ticks)o.ticks=d.ticks.map(q=>({n:q.n,next:time+q.next,dmg:q.dmg,by:rv.own(q.by)}));
     if(w.bullets)bullets=unpackBullets(w.bullets,rv,shapes);
     if(w.tm){nextShape=time+w.tm.ns;nextJoin=time+w.tm.nj;nextLeave=time+w.tm.nl;respawns=(w.tm.rs||[]).map(r=>time+r)}
@@ -1934,7 +1945,7 @@ function catchUp(sec){
   }
   put(cur,live[cur]);me=player;
 }
-try{const d=JSON.parse(localStorage.getItem('corix-save'));if(d){mode=d.mode||mode;worlds=d.worlds||{};maze=d.maze;maze2=d.maze2;seen=d.at||seen;if(d.playerSeen)playerSeen=new Set(d.playerSeen);if(d.brain)brain=d.brain;if(d.nextId)nextId=Math.max(nextId,d.nextId);if(d.hackers)for(const h of d.hackers)hackerNames.add(h)}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('corix-save'));if(d){mode=d.mode||mode;worlds=d.worlds||{};maze=d.maze;maze2=d.maze2;seen=d.at||seen;if(d.playerSeen)playerSeen=new Set(d.playerSeen);if(d.brain)brain=d.brain;if(d.chat){chatLog.length=0;for(const c of d.chat)chatLog.push({n:c.n,s:c.s,at:time-c.age,mine:c.mine})}if(d.memo)Object.assign(memo,d.memo);if(d.memoKills)Object.assign(memoKills,d.memoKills);if(d.nextId)nextId=Math.max(nextId,d.nextId);if(d.hackers)for(const h of d.hackers)hackerNames.add(h)}}catch(e){}
 if(!maze||Date.now()>=maze.resetAt)maze=newMaze();
 if(!maze2||Date.now()>=maze2.resetAt)maze2=newMaze(7200e3);
 if(maze2.resetAt-Date.now()>7200e3)maze2.resetAt=Date.now()+7200e3;
@@ -1956,4 +1967,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden)spin(now);requestAnimationFrame(loop);
 });
-    </script>
+  </script>
