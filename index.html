@@ -63,14 +63,13 @@ body.nohud #hideBtn{display:none!important}
 <div id="pop" hidden style="position:fixed;inset:0;z-index:3;background:#000a;display:flex;overflow-y:auto"><div style="background:var(--card);border-radius:14px;padding:14px;width:min(440px,92vw);box-sizing:border-box;text-align:center;margin:auto"><b>Tanks</b><div id="strip" style="display:flex;gap:10px;overflow-x:auto;touch-action:pan-x;margin:10px 0"></div><button id="closePop">Close</button></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
-const W=3200,R=25,TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let W=3200;const MAP_W=3200,TEAMS_W=6000,R=25,TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const STATS=['Bullet damage','Bullet speed','Movement speed','Reload','Bullet penetration','Max health','Health regeneration','Body damage'];
 const bodyDmg=t=>(1+3*t.s[7])*Math.pow(gs(t),.6);
 const A='Swift Dark Lazy Mad Tiny Big Silent Angry Happy Frost Neon Shadow Lucky Sneaky Toxic Royal Wild Salty Crazy Iron Golden Epic Sleepy Rapid Cosmic Pixel Mystic Rusty Hyper Chill Brave Sly Red Blue Ghost Turbo Mega Icy Fiery Dusty Grim Jolly Noisy Quiet Spicy Sour Odd Solar Lunar Storm Glowing Shiny Chubby Slim Fierce Calm Feral Noble Wicked Dizzy Wobbly Prickly Fuzzy Atomic Plasma Quantum Nuclear Radioactive Sonic Blazing Freezing Shocking Swirling Floating Rolling Spinning Dancing Howling Roaring Purring Humming Buzzing Whispering Echoing Veiled Shadowed Midnight Dawn Dusk Twilight Eclipse Solar Lunar Nova Stellar Comet Meteor Asteroid Galactic Nebular Cosmic Celestial Astral Ethereal Spectral Phantom Wraith Ghoul Banshee Revenant Zombie Skeleton Vampire Werewolf Wendigo Yeti Kraken Hydra Wyrm Drake Wyvern Basilisk Chimera Gorgon Cyclops Titan Golem Guardian Sentinel Ranger Paladin Crusader Templar Monk Ninja Samurai Ronin Shogun Daimyo Warlord Warchief Chieftain Captain Admiral General Colonel Major Sergeant Private Commander Overlord Tyrant Despot Monarch Sovereign Emperor Empress King Queen Prince Princess Duke Duchess Count Countess Baron Baroness Knight Squire Page Herald'.split(' ');
 const N='Fox Wolf Bear Cat Duck Tiger Shark Potato Ninja Wizard Knight Panda Otter Falcon Viper Goose Taco Pickle Rocket Hawk Moose Frog Dragon Waffle Yeti Llama Badger Raven Lion Noodle Cobra Beast Hunter Sniper King Muffin Gecko Whale Crab Bison Lynx Mango Comet Blaze Pirate Robin Toast Koala Squid Banana Walrus Penguin Goat Sheep Cow Pig Horse Zebra Giraffe Rhino Hippo Cheetah Leopard Jaguar Cougar Puma Bobcat Hyena Jackal Coyote Dingo Meerkat Ferret Weasel Stoat Beaver Groundhog Squirrel Chipmunk Hamster Gerbil Mouse Rat Vole Shrew Mole Hedgehog Porcupine Skunk Raccoon Possum Kangaroo Wombat Platypus Echidna Armadillo Sloth Anteater Aardvark Tapir Okapi Camel Alpaca Yak Buffalo Elk Deer Antelope Gazelle Impala Kudu Oryx Ibex Ram Slug Snail Worm Leech Tick Flea Moth Butterfly Bee Wasp Hornet Ant Termite Beetle Cricket Grasshopper Mantis Roach Fly Spider Scorpion Crab Lobster Shrimp Prawn Krill Squid Octopus Cuttlefish Nautilus Jellyfish Starfish Urchin Coral Sponge Clam Oyster Mussel Scallop Barnacle'.split(' ');
 const P='Alex Sam Maya Leo Mia Noah Ava Liam Zoe Ethan Ella Jack Lily Ben Chloe Ryan Emma Lucas Sofia Max Ruby Oscar Isla Finn Amy Kai Nina Omar Priya Mateo Yuki Luca Hana Theo Jayden Aria Mason Layla Dylan Grace Aiden Olivia Sophia Jackson Isabella Harper Amelia Evelyn Abigail Emily Elizabeth Madison Avery Eliana Aurora Penelope Riley Lillian Addison Ellie Nova Luna Hazel Violet Stella Aurora Willow Ivy Jasmine Rose Lily Daisy Poppy Sage Juniper Autumn Summer Winter Spring River Sky Rain Storm Cloud Thunder Lightning Frost Snow Ice Ember Ash Coal Smoke Fire Flame Spark Flash Bolt Blaze Glow Shine Shimmer Glimmer Twinkle Sparkle Gleam Flashbeam Starbeam Sunbeam Moonbeam'.split(' ');
 const S='sigma goat rizz sweat noob pro bot_slayer certified_noob im lagging touch grass no scope ez clap skill issue just vibing potato aim cooked aura bruh chad based cringe sus vibe ship ohio gyatt delulu slay queen king boss gamer nerd geek tryhard sweaty carry feeder int throw grief smurf twink alt main solo duo squad clan guild party raid boss loot grind farm quest dungeon arena pvp pve rpg fps mmo moba battle royale esports champion winner loser legend myth meme dank yeet flex drip swag cool rad sick wicked awesome epic'.split(' ');
-const hackerNames=new Set();
 let brain={};
 const BRAIN_KEYS=['skill','brave','exp','kills','deaths','build','tricks','lessons','lastLesson'];
 function applyBrain(t){const b=brain[t.name];if(b)for(const k of BRAIN_KEYS)if(b[k]!==undefined)t[k]=(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k]))?{...b[k]}:b[k]}
@@ -124,6 +123,10 @@ function steer(t,mx,my){
   return[nx/nm*sp,ny/nm*sp];
 }
 const hackDmg=t=>t&&t.hack?2:1;
+// The player's camera shows a rectangle of the world: screen size / (zoom), where zoom shrinks as a tank grows (same formula as draw()).
+// Bots get exactly that rectangle around themselves as their field of view, at every growth stage.
+const viewZoom=t=>Math.max(.001,clamp(Math.sqrt(innerWidth*innerHeight)/1300,.5,1.15)/Math.pow(gs(t),.5));
+const inView=(t,x,y)=>{const z=viewZoom(t);return Math.abs(x-t.x)<=innerWidth/2/z&&Math.abs(y-t.y)<=innerHeight/2/z};
 const maxHp=t=>(100+25*t.s[5])*Math.pow(gs(t),1.2)*(t.hack?1.4:1);
 const spd=t=>180*(1+.07*t.s[2])/Math.pow(gs(t),.6)*(t.hack?1.5:1);
 const bspd=t=>380*(1+.08*t.s[1])/Math.pow(gs(t),.6)*(t.hack?2:1);
@@ -576,8 +579,7 @@ function makeTank(name,bot){
   if(bot){
     const r=Math.random();
     const skill = r<.25?rnd(.08,.35):r<.7?rnd(.35,.7):r<.92?rnd(.7,.9):rnd(.9,1);
-    const hack = tanks.filter(x=>x.hack).length<2&&(hackerNames.has(name)||Math.random()<.03);
-    if(hack)hackerNames.add(name);
+    const hack = false;   // hackers were removed
     const peaceful = Math.random()<.18;
     let pingBase;
     if(hack) pingBase = rnd(10, 35);
@@ -602,6 +604,30 @@ function triangle(x,y,r,fill,line,n=3){
   const m=r*(n===3?1.3:1.1);
   for(let i=0;i<n;i++){const a=i*TAU/n-Math.PI/2;g.lineTo(x+Math.cos(a)*m,y+Math.sin(a)*m)}
   g.closePath();g.fillStyle=fill;g.fill();g.lineWidth=3;g.lineJoin='round';g.strokeStyle=line;g.stroke();
+}
+// a tank cannot cross into the OTHER team's base, and Square Destroyers stay out of both bases
+function keepOutOfBases(){
+  if(mode!=='teams')return;
+  const lo=TEAM_EDGE+TEAM_BW,hi=W-TEAM_EDGE-TEAM_BW;
+  for(const t of tanks){
+    if(!t.team)continue;
+    const r=tRad(t);
+    if(t.team==='P'&&t.x>hi-r){t.x=hi-r;if(t.vx>0)t.vx=0}
+    else if(t.team==='O'&&t.x<lo+r){t.x=lo+r;if(t.vx<0)t.vx=0}
+  }
+  for(const s of shapes)if(s.boss){const r=srad(s);if(s.x<lo+r){s.x=lo+r;if(s.vx<0)s.vx=0}else if(s.x>hi-r){s.x=hi-r;if(s.vx>0)s.vx=0}}
+}
+// is this point behind the OTHER team's border, where this tank can neither walk nor shoot?
+const behindEnemyBorder=(t,x)=>mode==='teams'&&!!t.team&&(t.team==='P'?x>W-TEAM_EDGE-TEAM_BW:x<TEAM_EDGE+TEAM_BW);
+function placeBoss(s){
+  const pad=R*2*2.2;   // the body plus its corner turrets
+  const lo=mode==='teams'?TEAM_EDGE+TEAM_BW+pad:pad,hi=mode==='teams'?W-TEAM_EDGE-TEAM_BW-pad:W-pad;
+  for(let k=0;k<80;k++){
+    const x=rnd(lo,hi),y=rnd(pad,W-pad);
+    if(walls.length&&inWall(x,y,pad))continue;
+    s.x=x;s.y=y;return true;
+  }
+  return false;
 }
 const rad=s=>R*(s.boss?2:s.hend?5:s.dec?4:s.non?3:s.oct?2.5:s.sept?1.8:s.hex?1.5:s.pent?.8:s.tri?.3:s.sq?.5:.2);
 const srad=s=>rad(s)*shapeGrowth(s);
@@ -751,6 +777,29 @@ function shoot(t){
 
 const TANK_BIAS={back:[1.4,1.2,1.2,1.3,1,1,1,.8],rang:[1.6,1.4,1.1,1.4,1,1,1,.6],twin:[1.3,1,1,2,1,1,1,.6],wreck:[2,.6,1,1.2,1.8,1.3,1,1],spike:[1.6,1.8,1,1.3,.8,1,1,.6],attract:[1.5,1.2,1.3,1.2,.3,1.6,1.6,1],saw:[0,2,1.2,0,0,1.5,1.3,2.5]};
 const biasOf=t=>t.back?TANK_BIAS.back:t.rang?TANK_BIAS.rang:t.treble||t.twin?TANK_BIAS.twin:t.wreck?TANK_BIAS.wreck:t.spike||t.storm?TANK_BIAS.spike:t.attract||t.ultra||t.dtract?TANK_BIAS.attract:t.saw?TANK_BIAS.saw:null;
+// Where an idle bot walks next: somewhere new (not where it just was), away from the map edges,
+// a sensible trip away, and (peaceful or hurt bots) away from stronger tanks.
+function pickWander(t){
+  const teams=mode==='teams';
+  const lo=teams?TEAM_EDGE+150:180,hi=teams?W-TEAM_EDGE-150:W-180,top=180,bot=W-180;
+  const vis=t.visited=t.visited||[];
+  const nervous=t.peaceful||t.hp<maxHp(t)*.5;
+  const strong=nervous?tanks.filter(o=>o!==t&&!allied(t,o)&&o.lvl>t.lvl+3&&Math.abs(o.x-t.x)<2500&&Math.abs(o.y-t.y)<2500):[];
+  let best=null,bs=-1e9;
+  for(let k=0;k<8;k++){
+    const x=rnd(lo,hi),y=rnd(top,bot);
+    if(walls.length&&inWall(x,y,R*2))continue;
+    let sc=-Math.abs(Math.hypot(x-t.x,y-t.y)-1000)*.25;                       // a trip worth making, not next door and not across the map
+    for(const v of vis)sc-=Math.max(0,700-Math.hypot(x-v.x,y-v.y))*.5;        // somewhere new
+    sc-=Math.max(0,350-Math.min(x-lo,hi-x,y-top,bot-y))*.4;                   // not hugging an edge
+    for(const o of strong)sc-=Math.max(0,1100-Math.hypot(x-o.x,y-o.y))*(t.peaceful?1.2:.8);   // away from stronger tanks
+    if(sc>bs){bs=sc;best=[x,y]}
+  }
+  if(!best)return;
+  t.wander={x:best[0],y:best[1]};
+  vis.push({x:best[0],y:best[1]});if(vis.length>4)vis.shift();
+  t.wanderUntil=time+rnd(10,16);
+}
 function think(t,dt){
   social(t);
   if(t.pingBase!==undefined){
@@ -786,11 +835,9 @@ function think(t,dt){
     t.think=rnd(.15,.45)-t.skill*.08;
     const teams=mode==='teams';
     if(teams&&t.peaceful)t.peaceful=false;                       // no peaceful farmers in Teams
-    const fd0=t.hack?1200:teams?1400:650;
-    let foe=null,fd=fd0;
+    let foe=null,fd=1e9;
     let hunt=t.hunt&&tanks.includes(t.hunt)&&time<t.huntUntil&&!allied(t,t.hunt)?t.hunt:null;
     if(t.peaceful&&hunt){hunt=null;t.hunt=null;t.huntUntil=0}
-    if(hunt)fd=1500;
     for(const o of tanks){
       if(o===t||allied(t,o))continue;
       if(teams&&(o.team==='P'?o.x<TEAM_EDGE:o.x>W-TEAM_EDGE))continue;   // an enemy inside its own base cannot be reached
@@ -800,16 +847,16 @@ function think(t,dt){
       if(t.ally&&tanks.includes(t.ally))d=Math.min(d,Math.hypot(o.x-t.ally.x,o.y-t.ally.y)+120);
       d*=1+clamp(r,-60,60)/150;
       if(o===hunt)d*=.1;
-      if(d<fd&&(d<fd0||o===hunt)){foe=o;fd=d}
+      if(d<fd&&(inView(t,o.x,o.y)||o===hunt)){foe=o;fd=d}
     }
     if(t.peaceful&&foe&&rel(t,foe)>-20)foe=null;
     if(t.hp<maxHp(t)*.35){if(!t.lowSince)t.lowSince=time}else t.lowSince=0;
     const weak=t.hp<maxHp(t)*(.6-t.brave*.35+(t.tricks.retreat||0)*.2)||time<t.scared;
     const scary=foe&&foe.lvl>t.lvl+4+t.brave*8-(t.tricks.respect||0)*6;
-    let food=null,sd=t.peaceful?1500:1000,bestSc=0;
+    let food=null,bestSc=0;
     const shapeVal=q=>q.dec?2000:q.non?1250:q.oct?1000:q.sept?350:q.hex?315:q.sentry?100:q.pent?60:q.tri?35:q.sq?25:5;
-    for(const s of shapes){const d=Math.hypot(s.x-t.x,s.y-t.y);if(s.oct&&(t.tricks.shapeSafe||0)>.25&&d<560)continue;if(d>=sd)continue;const sc=Math.sqrt(shapeVal(s))/(d+120);if(sc>bestSc){bestSc=sc;food=s}}   // learned: octagons shoot; likes valuable shapes
-    if(t.lure&&time<t.lure.until){let lf=null,ld=300;for(const s of shapes){const d=Math.hypot(s.x-t.lure.x,s.y-t.lure.y);if(d<ld){lf=s;ld=d}}if(lf)food=lf}
+    for(const s of shapes){const d=Math.hypot(s.x-t.x,s.y-t.y);if(s.oct&&(t.tricks.shapeSafe||0)>.25&&d<560)continue;if(!inView(t,s.x,s.y)||behindEnemyBorder(t,s.x))continue;const sc=Math.sqrt(shapeVal(s))/(d+120);if(sc>bestSc){bestSc=sc;food=s}}   // learned: octagons shoot; likes valuable shapes
+    if(t.lure&&time<t.lure.until){let lf=null,ld=300;for(const s of shapes){if(behindEnemyBorder(t,s.x))continue;const d=Math.hypot(s.x-t.lure.x,s.y-t.lure.y);if(d<ld){lf=s;ld=d}}if(lf)food=lf}
     const fight=foe&&!t.peaceful&&(foe===hunt||fd<180+t.brave*180||!food||(teams&&fd<900));
     const buddy=t.ally&&tanks.includes(t.ally)?t.ally:null;
     let seek=null;   // Teams: with nobody close, march toward the nearest reachable enemy instead of farming
@@ -820,6 +867,7 @@ function think(t,dt){
         const d=Math.hypot(o.x-t.x,o.y-t.y);if(d<sd2){sd2=d;seek=o}
       }
     }
+    if(t.target&&!t.target.name&&behindEnemyBorder(t,t.target.x))t.target=null;
     const next=fight?foe:seek||buddy&&(!food||Math.hypot(buddy.x-t.x,buddy.y-t.y)>450)?buddy:food;
     if(!t.peaceful&&next!==t.target){t.target=next;t.seen=time+rnd(.15,.5)}   // peaceful bots keep their own shape target below
     if(t.hack){t.errGoal=0;t.lead=1;}
@@ -838,7 +886,7 @@ function think(t,dt){
       }else if(d>140){mx=ux;my=uy}
       else{mx=-uy*t.side*.3;my=ux*t.side*.3}
     }else{
-      if(Math.hypot(t.wander.x-t.x,t.wander.y-t.y)<150)t.wander={x:teams?rnd(TEAM_EDGE+120,W-TEAM_EDGE-120):rnd(100,W-100),y:rnd(100,W-100)};
+      if(Math.hypot(t.wander.x-t.x,t.wander.y-t.y)<150||time>(t.wanderUntil||0))pickWander(t);
       mx=(t.wander.x-t.x)/500;my=(t.wander.y-t.y)/500;
     }
     if(t.peaceful&&foe){
@@ -885,11 +933,11 @@ function think(t,dt){
     t.mx/=m;t.my/=m;
   }
   if(t.peaceful&&!t.typing){
-    let food=null,fd=1500;
+    let food=null,fd=1e9;
     // stick with the shape it is already shooting until it is gone, instead of flipping between shapes
     const cur=t.target;
-    if(cur&&!cur.name&&cur.hp>0&&Math.hypot(cur.x-t.x,cur.y-t.y)<1200&&shapes.includes(cur)){food=cur;fd=Math.hypot(cur.x-t.x,cur.y-t.y)}
-    else for(const s of shapes){const d=Math.hypot(s.x-t.x,s.y-t.y);if(d<fd){food=s;fd=d}}
+    if(cur&&!cur.name&&cur.hp>0&&inView(t,cur.x,cur.y)&&shapes.includes(cur)){food=cur;fd=Math.hypot(cur.x-t.x,cur.y-t.y)}
+    else for(const s of shapes){const d=Math.hypot(s.x-t.x,s.y-t.y);if(d<fd&&inView(t,s.x,s.y)){food=s;fd=d}}
     if(food&&food!==cur)t.seen=time+rnd(.15,.4);
     let threat=null,td=380;
     for(const o of tanks){
@@ -934,12 +982,7 @@ function think(t,dt){
       mx=Math.cos(a);my=Math.sin(a);
       t.target = food;
     } else {
-      if(!t.wander||Math.hypot(t.wander.x-t.x,t.wander.y-t.y)<200){
-        for(let k=0;k<20;k++){
-          const wx=rnd(200,W-200),wy=rnd(200,W-200);
-          if(t.hack || !inWall(wx,wy,R*2)){t.wander={x:wx,y:wy};break}
-        }
-      }
+      if(!t.wander||Math.hypot(t.wander.x-t.x,t.wander.y-t.y)<200||time>(t.wanderUntil||0))pickWander(t);
       if(t.wander){
         const ang=Math.atan2(t.wander.y-t.y,t.wander.x-t.x);
         const a=tryDir(ang);
@@ -966,7 +1009,8 @@ function think(t,dt){
     want=Math.atan2(o.y+(o.vy||0)*lead-t.y,o.x+(o.vx||0)*lead-t.x)+t.err;
     want += Math.sin(time*3.7+t.id*2.3)*0.012 + Math.sin(time*1.9+t.id)*0.008;
   }else{
-    want += Math.sin(time*0.65+t.id*1.1)*0.18 + Math.sin(time*1.35+t.id*0.7)*0.08;
+    // nothing to shoot: just face where it is heading (and hold still when it is standing still)
+    if(Math.hypot(t.mx,t.my)<.1)want=t.a;
   }
   const diff=Math.atan2(Math.sin(want-t.a),Math.cos(want-t.a));
   if(!(time<t.flickAt)){
@@ -1208,9 +1252,9 @@ function update(dt){
   if(time>nextShape){
     nextShape=time+rnd(1,3);
     const add=(chance,...kind)=>{
-      if(Math.random()<chance&&shapes.length<700){
+      if(Math.random()<chance&&shapes.length<(mode==='teams'?1400:700)){
         const s=newShape(...kind);
-        if(s.boss&&mode==='teams')s.x=rnd(TEAM_EDGE+250,W-TEAM_EDGE-250);   // bosses spawn between the bases
+        if(s.boss&&!placeBoss(s))return;   // bosses spawn clear of every border, base and wall (skipped if there is no room)
         if(Math.random()<1/30){s.rainbow=true;s.hp*=2;s.max=s.hp}
         shapes.push(s);
       }
@@ -1324,15 +1368,7 @@ function update(dt){
   ghosts=ghosts.filter(f=>f.a>0);
   if(mode==='teams')for(const b of bullets)if(Math.abs(b.x-TEAM_EDGE)<TEAM_BW+b.r*.5||Math.abs(b.x-(W-TEAM_EDGE))<TEAM_BW+b.r*.5){if(b.hole)b.vx=b.vy=0;else b.pen=0}   // bullets cannot cross the team borders
   if(mode==='teams'){
-    // a tank cannot cross into the OTHER team's base, and Square Destroyers stay out of both bases
-    const lo=TEAM_EDGE+TEAM_BW,hi=W-TEAM_EDGE-TEAM_BW;
-    for(const t of tanks){
-      if(!t.team||t.hack)continue;
-      const r=tRad(t);
-      if(t.team==='P'&&t.x>hi-r){t.x=hi-r;if(t.vx>0)t.vx=0}
-      else if(t.team==='O'&&t.x<lo+r){t.x=lo+r;if(t.vx<0)t.vx=0}
-    }
-    for(const s of shapes)if(s.boss){const r=srad(s);if(s.x<lo+r){s.x=lo+r;if(s.vx<0)s.vx=0}else if(s.x>hi-r){s.x=hi-r;if(s.vx>0)s.vx=0}}
+    keepOutOfBases();
   }
   const bases={normal:32,maze:62,growth:44,growmaze:71,teams:50};
   playerPings[mode] += rnd(-15,15)*dt;
@@ -1775,7 +1811,7 @@ function spin(now){
     x.beginPath();x.arc(0,0,R,0,TAU);x.fillStyle='#8b6ae8';x.fill();x.strokeStyle='#4d369a';x.stroke();if(cr===3){core(x,0,-9,0,'#6a2bd6',now/1000,false);core(x,0,9,0,'#6a2bd6',now/1000,false)}else if(cr)core(x,0,0,0,'#6a2bd6',now/1000,cr===2);x.restore();
   }
 }
-const CELL=W/10;
+const CELL=MAP_W/10;
 let maze=null,maze2=null,worlds={},adj=[];
 const adjMap=new WeakMap();
 function newMaze(ms=3600e3){
@@ -1842,7 +1878,7 @@ function collide(){
     else if(inWall(b.x,b.y,b.r*.6) && !(b.o && b.o.hack))b.pen=0;
   }
 }
-const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel hack back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team'.split(' ');
+const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team'.split(' ');
 const SHAPE_KEEP='x y hp max total vx vy boss hend dec non sentry sq tri pent hex sept oct rainbow a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
@@ -1928,6 +1964,7 @@ function persist(){
       return d};
     worlds[m]={
       botCount:L.botCount,
+      mw:m==='teams'?TEAMS_W:MAP_W,
       ghosts:L.ghosts.filter(g=>g.a>0),
       feed:L.feed.filter(f=>f.until>L.time).map(f=>({s:f.s,left:f.until-L.time})),
       gone:L.gone.slice(),
@@ -1938,9 +1975,10 @@ function persist(){
       player:(m===mode&&me&&tset.has(me))?withTicks(pk(me,KEEP),me):undefined
     };
   }
-  try{localStorage.setItem('corix-save',JSON.stringify({mode,worlds,maze,maze2,chat:chatLog.map(c=>({n:c.n,s:c.s,age:time-c.at,mine:c.mine})),memo,memoKills,at:seen,nextId,playerSeen:[...playerSeen],brain,hackers:[...hackerNames]}))}catch(e){}
+  try{localStorage.setItem('corix-save',JSON.stringify({mode,worlds,maze,maze2,chat:chatLog.map(c=>({n:c.n,s:c.s,age:time-c.at,mine:c.mine})),memo,memoKills,at:seen,nextId,playerSeen:[...playerSeen],brain}))}catch(e){}
 }
 function useWalls(){
+  W=mode==='teams'?TEAMS_W:MAP_W;   // Teams: bigger map (borders and bases keep their size)
   const mz=mode==='maze'?maze:mode==='growmaze'?maze2:null;
   walls=mz?mz.walls:[];
   if(mz){const c=adjMap.get(mz);if(c)adj=c;else{buildAdj();adjMap.set(mz,adj)}}
@@ -1948,7 +1986,8 @@ function useWalls(){
 function loadWorld(){
   me=null;tanks=[];shapes=[];bullets=[];ghosts=[];respawns=[];feed=[];gone=[];nextShape=time+rnd(1,3);
   useWalls();
-  const w=worlds[mode],pairs=[];
+  const w0=worlds[mode],pairs=[];
+  const w=(w0&&(w0.mw||MAP_W)===(mode==='teams'?TEAMS_W:MAP_W))?w0:undefined;   // a Teams world saved on the old small map starts fresh
   botCount=w?w.botCount:10+(Math.random()*11|0);
   if(w)for(const d of w.bots){
     const nm=usedNames().has(String(d.name).toLowerCase())?freshName():d.name;
@@ -1959,7 +1998,7 @@ function loadWorld(){
     pairs.push([t,d]);
   }
   else while(tanks.length<botCount)makeTank(freshName(),true);
-  {let hk=0;for(const t of tanks)if(t.bot&&t.hack&&++hk>2){t.hack=false;hackerNames.delete(t.name)}}
+  for(const t of tanks)t.hack=false;   // old saves may still contain hacker bots
   if(w&&w.player){   // the player's own tank comes back exactly as it was
     const d=w.player,t=makeTank(d.name||'Player',false);
     for(const k of KEEP)if(d[k]!==undefined)t[k]=d[k];
@@ -1991,6 +2030,7 @@ function loadWorld(){
     if(w.gone)gone=w.gone.slice();
     for(const[o,d]of pairs)if(d.ticks)o.ticks=d.ticks.map(q=>({n:q.n,next:time+q.next,dmg:q.dmg,by:rv.own(q.by)}));
     if(w.bullets)bullets=unpackBullets(w.bullets,rv,shapes);
+    keepOutOfBases();
     if(w.tm){nextShape=time+w.tm.ns;nextJoin=time+w.tm.nj;nextLeave=time+w.tm.nl;respawns=(w.tm.rs||[]).map(r=>time+r)}
   }
 }
@@ -2019,7 +2059,7 @@ function catchUp(sec){
   }
   put(cur,live[cur]);me=player;
 }
-try{const d=JSON.parse(localStorage.getItem('corix-save'));if(d){mode=d.mode||mode;worlds=d.worlds||{};maze=d.maze;maze2=d.maze2;seen=d.at||seen;if(d.playerSeen)playerSeen=new Set(d.playerSeen);if(d.brain)brain=d.brain;if(d.chat){chatLog.length=0;for(const c of d.chat)chatLog.push({n:c.n,s:c.s,at:time-c.age,mine:c.mine})}if(d.memo)Object.assign(memo,d.memo);if(d.memoKills)Object.assign(memoKills,d.memoKills);if(d.nextId)nextId=Math.max(nextId,d.nextId);if(d.hackers)for(const h of d.hackers)hackerNames.add(h)}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('corix-save'));if(d){mode=d.mode||mode;worlds=d.worlds||{};maze=d.maze;maze2=d.maze2;seen=d.at||seen;if(d.playerSeen)playerSeen=new Set(d.playerSeen);if(d.brain)brain=d.brain;if(d.chat){chatLog.length=0;for(const c of d.chat)chatLog.push({n:c.n,s:c.s,at:time-c.age,mine:c.mine})}if(d.memo)Object.assign(memo,d.memo);if(d.memoKills)Object.assign(memoKills,d.memoKills);if(d.nextId)nextId=Math.max(nextId,d.nextId);}}catch(e){}
 if(!maze||Date.now()>=maze.resetAt)maze=newMaze();
 if(!maze2||Date.now()>=maze2.resetAt)maze2=newMaze(7200e3);
 if(maze2.resetAt-Date.now()>7200e3)maze2.resetAt=Date.now()+7200e3;
