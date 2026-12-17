@@ -45,7 +45,7 @@ body.nohud #hideBtn{display:none!important}
 <button id="hideBtn" hidden>Hide UI</button>
 <div id="chatUI" hidden><button id="chatBtn">💬 Chat</button><div id="chatRow" hidden></div><div id="pickRow" hidden></div></div>
 <div id="settings" hidden><button id="mobBtn">Mobile controls: Off</button></div>
-<div id="evo2" hidden><b>Tier 2 tank choices unlocked!</b><div><button id="trebleBtn"></button><button id="stay2Btn"></button><button id="stormBtn"></button><button id="stay3Btn"></button><button id="ultraBtn"></button><button id="dtractBtn"></button><button id="stay4Btn"></button><button id="demoBtn"></button><button id="stay5Btn"></button><button id="dsawBtn"></button><button id="stay6Btn"></button><button id="dbackBtn"></button><button id="dasherBtn"></button><button id="stay7Btn"></button><button id="drangBtn"></button><button id="stay8Btn"></button></div></div>
+<div id="evo2" hidden><b>Tier 2 tank choices unlocked!</b><div><button id="trebleBtn"></button><button id="stay2Btn"></button><button id="stormBtn"></button><button id="stay3Btn"></button><button id="ultraBtn"></button><button id="dtractBtn"></button><button id="magnetBtn"></button><button id="stay4Btn"></button><button id="demoBtn"></button><button id="stay5Btn"></button><button id="dsawBtn"></button><button id="stay6Btn"></button><button id="dbackBtn"></button><button id="dasherBtn"></button><button id="stay7Btn"></button><button id="drangBtn"></button><button id="stay8Btn"></button></div></div>
 <div id="evo" hidden><b>Tier 1 tank choices unlocked!</b><div><button id="twinBtn"></button><button id="wreckBtn"></button><button id="spikeBtn"></button><button id="attractBtn"></button><button id="rangBtn"></button><button id="sawBtn"></button><button id="backBtn"></button><button id="stickyBtn"></button><button id="windBtn"></button><button id="stayBtn"></button></div></div>
 <div id="menu"><div id="box">
 <h1>corix.io</h1>
@@ -148,6 +148,7 @@ const NEWMSG=["I'm new to this game","I'm new to chat menu"];
 const chatLog=[],memo={},memoKills={};
 const pf=a=>{const rec=chatLog.slice(-8).map(c=>c.s),f=a.filter(x=>!rec.includes(x));return pick(f.length?f:a)};
 const allied=(a,b)=>!!a&&!!b&&(a.ally===b||b.ally===a||(!!a.team&&a.team===b.team));
+const holeAlly=(b,t)=>!!t&&(allied(b.o,t)||(mode==='teams'&&!!b.team&&t.team===b.team));   // black holes / magnets never touch allies (uses the team stamped on the hole, so it still works after its owner dies or respawns)
 const purpleSide=t=>mode==='teams'&&t&&t.team?t.team==='P':t===me;   // purple = your colour, or the purple team in Teams
 const TEAM_BW=18,TEAM_EDGE=700;   // half the thickness of a team border line, and how far in from each edge it sits
 const rel=(a,o)=>(a.rel&&o&&a.rel[o.name])||0;
@@ -551,7 +552,7 @@ function social(t){
     });
   }
 }
-const fadeTank=t=>ghosts.push({x:t.x,y:t.y,r:R,ang:t.a,sc:gs(t)*sizeMul(t),saw:t.saw,dsaw:t.dsaw,sawAngle:t.sawAngle,twin:t.twin,treble:t.treble,wreck:t.wreck,demo:t.demo,spike:t.spike,storm:t.storm,attract:t.attract,ultra:t.ultra,dtract:t.dtract,rang:t.rang,drang:t.drang,sticky:t.sticky,wind:t.wind,back:t.back,dback:t.dback,dasher:t.dasher,f:purpleSide(t)?'#8b6ae8':'#ee8a3c',l:purpleSide(t)?'#4d369a':'#a8561b',a:1});
+const fadeTank=t=>ghosts.push({x:t.x,y:t.y,r:R,ang:t.a,sc:gs(t)*sizeMul(t),saw:t.saw,dsaw:t.dsaw,sawAngle:t.sawAngle,twin:t.twin,treble:t.treble,wreck:t.wreck,demo:t.demo,spike:t.spike,storm:t.storm,attract:t.attract,ultra:t.ultra,dtract:t.dtract,rang:t.rang,drang:t.drang,sticky:t.sticky,wind:t.wind,magnet:t.magnet,back:t.back,dback:t.dback,dasher:t.dasher,f:purpleSide(t)?'#8b6ae8':'#ee8a3c',l:purpleSide(t)?'#4d369a':'#a8561b',a:1});
 function join(quiet){   // quiet = a replacement for a tank that died, so no announcement
   const used=usedNames(),old=gone.filter(n=>!used.has(n.toLowerCase()));
   const back=old.length&&Math.random()<.5,n=back?pick(old):freshName();
@@ -686,7 +687,7 @@ function upgrade(t,i){
 }
 function ui(){
   $('evo').hidden=!(me.lvl>=15&&!me.chosen);
-  $('evo2').hidden=!(me.lvl>=30&&(me.twin||me.spike||me.attract||me.wreck||me.saw||me.back||me.rang)&&!me.chosen2);
+  $('evo2').hidden=!(me.lvl>=30&&(me.twin||me.spike||me.attract||me.wreck||me.saw||me.back||me.rang||me.sticky)&&!me.chosen2);
   for(const id of['trebleBtn','stay2Btn'])$(id).hidden=!me.twin;
   for(const id of['stormBtn','stay3Btn'])$(id).hidden=!me.spike;
   for(const id of['demoBtn','stay5Btn'])$(id).hidden=!me.wreck;
@@ -695,7 +696,8 @@ function ui(){
   $('stay7Btn').hidden=!me.back;
   $('drangBtn').hidden=!(me.rang||me.twin);
   $('stay8Btn').hidden=!me.rang;
-  for(const id of['ultraBtn','dtractBtn','stay4Btn'])$(id).hidden=!me.attract;
+  for(const id of['ultraBtn','dtractBtn'])$(id).hidden=!me.attract;
+  for(const id of['magnetBtn','stay4Btn'])$(id).hidden=!(me.attract||me.sticky);
   [...$('ups').children].forEach((b,i)=>{
     const isSawDmg = me.saw && i === 0;
     const isSawSpeed = me.saw && i === 1;
@@ -766,7 +768,7 @@ function shoot(t){
   if(t.saw) return;
   if(t.cd>0)return;
   if(t.wind){t.cd=1+reload(t);t.burst={n:9,next:time+.1};windShot(t);return}   // Wind Blower: 10 bullets spread over 1 second
-  t.cd=reload(t)*(t.demo?2.4:t.wreck?1.4:t.ultra?4:t.dtract||t.attract?2:t.storm?2.2:1);
+  t.cd=reload(t)*(t.demo?2.4:t.wreck?1.4:t.ultra?4:t.dtract||t.attract||t.magnet?2:t.storm?2.2:1);
   t.kick=1;t.vx-=Math.cos(t.a)*(t.demo?115:t.wreck?75:40);t.vy-=Math.sin(t.a)*(t.demo?115:t.wreck?75:40);
   if(t.dasher){t.vx+=Math.cos(t.a)*240;t.vy+=Math.sin(t.a)*240}   // Dasher: its 2 back barrels push it forward (2 x 120)
   const gsc=gs(t),gr=R*gsc;
@@ -779,12 +781,12 @@ function shoot(t){
     bullets.push({giant:true,rot0:rnd(0,TAU),p:pl(t),r:14*gsc,o:t,x:sx+c*gr*2.2,y:sy+n*gr*2.2,vx:c*v,vy:n*v,dmg:dm*1.5*hd,pen:20*(1+.3*pl(t))*gsc,life:1,sd:dm*.6*hd,ss:bspd(t)*1.5,sv:bspd(t)*.85,dir:a,gsc,hits:new Set()});
     return;
   }
-  if(t.attract||t.ultra||t.dtract){
+  if(t.attract||t.ultra||t.dtract||t.magnet){
     const u=!!t.ultra,a=t.a+rnd(-.03,.03),v=bspd(t)*1.1,c=Math.cos(a),n=Math.sin(a);
     for(const off of t.dtract?[-11*gsc,11*gsc]:[0]){
     let hx=sx+c*gr*(u?2.2:2)-n*off,hy=sy+n*gr*(u?2.2:2)+c*off;
     if(walls.length&&!clear(t,{x:hx,y:hy})){hx=sx;hy=sy}
-    bullets.push({hole:true,big:u,pf:u?1.7:1,pr:PULL*(u?1.3:1),p:0,r:(u?14:7)*gsc,o:t,x:hx,y:hy,v0x:c*v,v0y:n*v,vx:c*v,vy:n*v,dmg:(u?10:5)*(1+.22*t.s[0])*hd,pen:1e9,life:5,age:0,gsc,hits:new Set(),pm:new Map(),pulling:[]});
+    bullets.push({hole:true,magnet:!!t.magnet,team:t.team,big:u,pf:u?1.7:1,pr:PULL*(u?1.3:1),p:0,r:(u?14:7)*gsc,o:t,x:hx,y:hy,v0x:c*v,v0y:n*v,vx:c*v,vy:n*v,dmg:(u?10:5)*(1+.22*t.s[0])*hd,pen:1e9,life:5,age:0,gsc,hits:new Set(),pm:new Map(),pulling:[]});
     }
     return;
   }
@@ -794,8 +796,8 @@ function shoot(t){
   }
 }
 
-const TANK_BIAS={wind:[.8,.8,1.2,1.4,2,1.2,1,1],sticky:[1.4,1,1,1.4,2,1,1,.8],back:[1.4,1.2,1.2,1.3,1,1,1,.8],rang:[1.6,1.4,1.1,1.4,1,1,1,.6],twin:[1.3,1,1,2,1,1,1,.6],wreck:[2,.6,1,1.2,1.8,1.3,1,1],spike:[1.6,1.8,1,1.3,.8,1,1,.6],attract:[1.5,1.2,1.3,1.2,.3,1.6,1.6,1],saw:[0,2,1.2,0,0,1.5,1.3,2.5]};
-const biasOf=t=>t.wind?TANK_BIAS.wind:t.sticky?TANK_BIAS.sticky:t.back?TANK_BIAS.back:t.rang?TANK_BIAS.rang:t.treble||t.twin?TANK_BIAS.twin:t.wreck?TANK_BIAS.wreck:t.spike||t.storm?TANK_BIAS.spike:t.attract||t.ultra||t.dtract?TANK_BIAS.attract:t.saw?TANK_BIAS.saw:null;
+const TANK_BIAS={magnet:[1.3,1,1,1.4,2,1,1,.8],wind:[.8,.8,1.2,1.4,2,1.2,1,1],sticky:[1.4,1,1,1.4,2,1,1,.8],back:[1.4,1.2,1.2,1.3,1,1,1,.8],rang:[1.6,1.4,1.1,1.4,1,1,1,.6],twin:[1.3,1,1,2,1,1,1,.6],wreck:[2,.6,1,1.2,1.8,1.3,1,1],spike:[1.6,1.8,1,1.3,.8,1,1,.6],attract:[1.5,1.2,1.3,1.2,.3,1.6,1.6,1],saw:[0,2,1.2,0,0,1.5,1.3,2.5]};
+const biasOf=t=>t.magnet?TANK_BIAS.magnet:t.wind?TANK_BIAS.wind:t.sticky?TANK_BIAS.sticky:t.back?TANK_BIAS.back:t.rang?TANK_BIAS.rang:t.treble||t.twin?TANK_BIAS.twin:t.wreck?TANK_BIAS.wreck:t.spike||t.storm?TANK_BIAS.spike:t.attract||t.ultra||t.dtract?TANK_BIAS.attract:t.saw?TANK_BIAS.saw:null;
 // Where an idle bot walks next: somewhere new (not where it just was), away from the map edges,
 // a sensible trip away, and (peaceful or hurt bots) away from stronger tanks.
 function pickWander(t){
@@ -832,7 +834,7 @@ function think(t,dt){
     while(i<names.length-1&&(r-=sc[i])>0)i++;
     t[names[i]]=true;
   }
-  if(t.lvl>=30&&!t.chosen2&&(t.twin||t.spike||t.attract||t.wreck||(t.saw&&!t.dsaw)||(t.back&&!t.dback&&!t.dasher)||(t.rang&&!t.drang))&&time>=(t.pick2=t.pick2||time+rnd(3,12))){t.chosen2=true;if(t.twin){t.twin=false;const r=Math.random();if(r<.25)t.treble=true;else if(r<.5){t.back=true;t.dback=true}else if(r<.75){t.back=true;t.dasher=true}else{t.rang=true;t.drang=true}}else if(t.spike){t.spike=false;t.storm=true}else if(t.wreck){t.demo=true}else if(t.saw){t.dsaw=true}else if(t.rang){t.drang=true}else if(t.back){if(Math.random()<.5)t.dback=true;else t.dasher=true}else{t.attract=false;if(Math.random()<.5)t.ultra=true;else t.dtract=true}}
+  if(t.lvl>=30&&!t.chosen2&&(t.twin||t.spike||t.attract||t.sticky||t.wreck||(t.saw&&!t.dsaw)||(t.back&&!t.dback&&!t.dasher)||(t.rang&&!t.drang))&&time>=(t.pick2=t.pick2||time+rnd(3,12))){t.chosen2=true;if(t.twin){t.twin=false;const r=Math.random();if(r<.25)t.treble=true;else if(r<.5){t.back=true;t.dback=true}else if(r<.75){t.back=true;t.dasher=true}else{t.rang=true;t.drang=true}}else if(t.spike){t.spike=false;t.storm=true}else if(t.wreck){t.demo=true}else if(t.saw){t.dsaw=true}else if(t.rang){t.drang=true}else if(t.back){if(Math.random()<.5)t.dback=true;else t.dasher=true}else if(t.sticky){if(Math.random()<.7){t.sticky=false;t.magnet=true}}else{t.attract=false;const r=Math.random();if(r<.34)t.ultra=true;else if(r<.67)t.dtract=true;else t.magnet=true}}
   t.buyT-=dt;
   if(t.pts&&t.buyT<=0){
     const bias=biasOf(t)||[1,1,1,1,1,1,1,1],hurt=t.hp<maxHp(t)*.45?2:1;
@@ -1176,6 +1178,10 @@ function update(dt){
   for(const b of bullets){
     if(b.hole){
       b.age+=dt;const hf=Math.max(0,1-b.age/2);b.vx=b.v0x*hf*hf;b.vy=b.v0y*hf*hf;
+      if(b.magnet){   // sticky: a magnet that touches an enemy tank sticks to it and rides along, pulling
+        if(b.stuck){const st=b.stuck.t;if(!tanks.includes(st))b.stuck=null;else{b.x=st.x+b.stuck.dx;b.y=st.y+b.stuck.dy;b.v0x=b.v0y=b.vx=b.vy=0}}
+        else for(const t of tanks){if(t===b.o||holeAlly(b,t))continue;if(Math.hypot(t.x-b.x,t.y-b.y)<tRad(t)+b.r){b.stuck={t,dx:b.x-t.x,dy:b.y-t.y};b.v0x=b.v0y=b.vx=b.vy=0;break}}
+      }
       const pw=clamp(b.life,0,1),seen=new Set();b.pulling=[];
       const pull=(o,P,lo,hi)=>{
         const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy);
@@ -1188,12 +1194,12 @@ function update(dt){
       };
       for(let i=shapes.length-1;i>=0;i--){const s=shapes[i];if(pull(s,110/Math.sqrt(srad(s)/R),srad(s),W-srad(s)))hurtShape(i,b.dmg,b.o)}
       for(const t of [...tanks]){
-        if(t===b.o||!tanks.includes(t)||allied(b.o,t))continue;
+        if(t===b.o||!tanks.includes(t)||holeAlly(b,t))continue;
         const tr=tRad(t);
         if(pull(t,100,tr,W-tr)){t.hp-=b.dmg;t.hit=.1;if(t.hp<=0)kill(t,b.o)}
       }
       for(const bu of bullets){
-        if(bu===b||bu.hole||bu.o===b.o)continue;
+        if(bu===b||bu.hole||bu.o===b.o||holeAlly(b,bu.o))continue;
         const dx=b.x-bu.x,dy=b.y-bu.y,d=Math.hypot(dx,dy);
         const PR=b.pr||PULL;
         if(d>PR)continue;
@@ -1459,6 +1465,31 @@ function core(c,x,y,a,col,tm,big){
   if(big){c.beginPath();c.arc(0,0,r+3.5,tm*4+Math.PI,tm*4+Math.PI+2);c.stroke()}
   c.restore();
 }
+function electric(c,x,y,r,tm,fill,line){
+  // flat bolts in the dark version of the tank's colour (dark purple / dark orange)
+  const f=Math.floor(tm*9);
+  c.save();c.beginPath();c.arc(x,y,r-2,0,TAU);c.clip();
+  c.lineJoin='round';c.lineCap='round';
+  for(let i=0;i<4;i++){
+    const h=k=>{const v=Math.sin(f*13.37+i*71.1+k*37.7)*43758.5453;return v-Math.floor(v)};
+    const a=i*TAU/4+h(0)*1.2;
+    c.beginPath();c.moveTo(x,y);
+    for(let st=1;st<=3;st++){const rr=r*1.05*st/3,aa=a+(h(st)-.5)*1.3;c.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr)}
+    c.strokeStyle=line;c.lineWidth=3;c.stroke();
+  }
+  c.restore();
+}
+function drawMagnet(x,y,r,k,col){
+  const m=r*1.6,w=m*.62;
+  g.save();g.translate(x,y);g.rotate(time*2.2);g.globalAlpha=k;g.lineCap='butt';
+  g.shadowColor=col;g.shadowBlur=14;
+  g.lineWidth=w+4;g.strokeStyle='#222';g.beginPath();g.arc(0,0,m*.62,.55,TAU-.55);g.stroke();
+  g.shadowBlur=0;
+  g.lineWidth=w;g.strokeStyle='#c4c8d2';g.beginPath();g.arc(0,0,m*.62,.55,TAU-.55);g.stroke();
+  g.strokeStyle='#e24545';g.beginPath();g.arc(0,0,m*.62,.55,1.2);g.stroke();
+  g.strokeStyle='#4a7de8';g.beginPath();g.arc(0,0,m*.62,TAU-1.2,TAU-.55);g.stroke();
+  g.restore();
+}
 function holeFX(b,k){
   const col=purpleSide(b.o)?'#8b6ae8':'#ee8a3c',r=b.r*(2.2-1.2*k),PR=b.pr||PULL,big=b.big;
   g.save();g.lineCap='round';g.strokeStyle=col;g.lineWidth=2;
@@ -1473,6 +1504,7 @@ function holeFX(b,k){
       g.globalAlpha=.8*(1-u*.4)*k;g.beginPath();g.moveTo(o.x+ux*q,o.y+uy*q);g.lineTo(o.x+ux*(q+len),o.y+uy*(q+len));g.stroke();
     }
   }
+  if(b.magnet){drawMagnet(b.x,b.y,r,k,col);g.restore();return}
   g.globalAlpha=k;g.shadowColor=col;g.shadowBlur=big?34:16;g.fillStyle='#000';for(let i=0;i<(big?2:1);i++){g.beginPath();g.arc(b.x,b.y,r,0,TAU);g.fill()}
   g.shadowBlur=0;g.lineWidth=2;g.stroke();
   g.beginPath();g.arc(b.x,b.y,r*1.7,time*5,time*5+2.4);g.stroke();
@@ -1562,7 +1594,7 @@ function draw(){
     const r=f.r*(f.r<R?1+(1-f.a)*1.2:1.6-f.a*.6);
     g.save();
     if(f.sc&&f.sc!==1){g.translate(f.x,f.y);g.scale(f.sc,f.sc);g.translate(-f.x,-f.y)}
-    if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle=f.sticky?'#2b6a30':'#9aa0ad';if(f.drang){rangBarrel(g,0,-11,.6);rangBarrel(g,0,11,.6)}else if(f.wind)windBarrel(g,0);else if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
+    if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle=(f.sticky||f.magnet)?'#2b6a30':'#9aa0ad';if(f.drang){rangBarrel(g,0,-11,.6);rangBarrel(g,0,11,.6)}else if(f.wind)windBarrel(g,0);else if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
     if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
     if(f.saw){
       g.globalAlpha = Math.max(0, f.a);
@@ -1577,11 +1609,11 @@ function draw(){
     g.save();g.translate(t.x,t.y);g.scale(gsc,gsc);g.translate(-t.x,-t.y);
     if(!t.saw){
       g.save();g.translate(t.x,t.y);g.rotate(t.a);
-      g.fillStyle=t.sticky?'#2b6a30':'#9aa0ad';g.strokeStyle=t.sticky?'#103515':'#666c7a';g.lineWidth=4;
+      g.fillStyle=(t.sticky||t.magnet)?'#2b6a30':'#9aa0ad';g.strokeStyle=(t.sticky||t.magnet)?'#103515':'#666c7a';g.lineWidth=4;
       const back=(t.kick||0)*9;
       if(t.drang){rangBarrel(g,back,-11,.6);rangBarrel(g,back,11,.6)}else if(t.wind)windBarrel(g,back);else if(t.rang)rangBarrel(g,back);else if(t.storm)stormBarrel(g,back,R*2.16);else if(t.spike)spikeBarrel(g,back,R*1.8);else if(t.ultra){g.fillRect(-back,-14,R*2.2,28);g.strokeRect(-back,-14,R*2.2,28)}else if(t.dtract){for(const y of[-22,2]){g.fillRect(-back,y,R*2,20);g.strokeRect(-back,y,R*2,20)}}else if(t.attract){g.fillRect(-back,-12,R*2,24);g.strokeRect(-back,-12,R*2,24)}else for(const y of t.treble?[-21,-6.5,8]:t.twin||t.dback?[-20,2]:[t.demo?-19:t.wreck?-15:-10]){const bh=t.treble?13:t.demo?38:t.wreck?30:t.twin||t.dback?18:20,len=R*(t.demo?2.4:t.wreck?2.1:1.8);g.fillRect(-back,y,len,bh);g.strokeRect(-back,y,len,bh)}if(t.back){g.rotate(Math.PI);for(const y of t.dback||t.dasher?[-20,2]:[-10]){const bh=t.dback||t.dasher?18:20;g.fillRect(-back,y,R*1.8,bh);g.strokeRect(-back,y,R*1.8,bh)}}g.restore();
     }
-    circle(t.x,t.y,R,t.hit>0?'#fff':purpleSide(t)?'#8b6ae8':'#ee8a3c',purpleSide(t)?'#4d369a':'#a8561b');if(t.attract||t.ultra)core(g,t.x,t.y,t.a,purpleSide(t)?'#6a2bd6':'#e8741a',time,t.ultra);if(t.dtract)for(const sg of[-1,1])core(g,t.x-Math.sin(t.a)*sg*9,t.y+Math.cos(t.a)*sg*9,t.a,purpleSide(t)?'#6a2bd6':'#e8741a',time,false);
+    circle(t.x,t.y,R,t.hit>0?'#fff':purpleSide(t)?'#8b6ae8':'#ee8a3c',purpleSide(t)?'#4d369a':'#a8561b');if(t.magnet)electric(g,t.x,t.y,R,time,purpleSide(t)?'#8b6ae8':'#ee8a3c',purpleSide(t)?'#4d369a':'#a8561b');if(t.attract||t.ultra)core(g,t.x,t.y,t.a,purpleSide(t)?'#6a2bd6':'#e8741a',time,t.ultra);if(t.dtract)for(const sg of[-1,1])core(g,t.x-Math.sin(t.a)*sg*9,t.y+Math.cos(t.a)*sg*9,t.a,purpleSide(t)?'#6a2bd6':'#e8741a',time,false);
     text(t.name,t.x,t.y-R-18,15);text('Lv '+t.lvl,t.x,t.y-R-4,11);
     if(t.hp<maxHp(t))bar(t.x-R,t.y+R+8,R*2,7,t.hp/maxHp(t),'#5fd07a');
     g.restore();
@@ -1591,7 +1623,7 @@ function draw(){
     }
   }
   // Sticky goo stuck to tanks and shapes (fades out over its last half second)
-  const stuckFX=o=>{if(!o.ticks)return;for(const q of o.ticks){if(!q.st||q.n<=0)continue;g.globalAlpha=clamp(((q.n-1)*q.iv+Math.max(0,q.next-time))/.5,0,1);circle(o.x+q.ox,o.y+q.oy,q.r,q.w?'#f7f9fc':'#1f6b2a',q.w?'#aab4c3':'#0c3a14',3)}g.globalAlpha=1};
+  const stuckFX=o=>{if(!o.ticks)return;for(const q of o.ticks){if(!q.st||q.n<=0)continue;const al=clamp(((q.n-1)*q.iv+Math.max(0,q.next-time))/.5,0,1);g.globalAlpha=al;circle(o.x+q.ox,o.y+q.oy,q.r*(1+(1-al)*1.2),q.w?'#f7f9fc':'#1f6b2a',q.w?'#aab4c3':'#0c3a14',3)}g.globalAlpha=1};
   for(const t of tanks)stuckFX(t);for(const sh of shapes)stuckFX(sh);
   for(const t of tanks){
     const live=t.chat&&t.chat.until>time;
@@ -1635,8 +1667,8 @@ function draw(){
   }
   const bw=Math.min(360,w*.5),bx=!mobile&&w<800?w-bw-8:(w-bw)/2;
   if(!me.chosen)text(me.lvl<15?`Tier 1 tanks unlock at level 15 (${15-me.lvl} to go)`:'Tier 1 tank choices unlocked!',bx+bw/2,h-64,12);
-  else if((me.twin||me.spike||me.attract||me.wreck||me.saw||me.back)&&!me.chosen2)text(me.lvl<30?`Tier 2 tanks unlock at level 30 (${30-me.lvl} to go)`:'Tier 2 tank choices unlocked!',bx+bw/2,h-64,12);
-  text(`${me.name}, ${me.wind?'Wind Blower':me.sticky?'Sticky':me.dsaw?'Double Saw':me.saw?'Saw':me.dasher?'Dasher':me.dback?'Double Back Shooter':me.back?'Back Shooter':me.drang?'Double Boomerang':me.rang?'Boomerang':me.dtract?'Doublettractor':me.ultra?'Ultrattractor':me.demo?'Demolisher':me.wreck?'Wrecker':me.storm?'Spikestorm':me.attract?'Attractor':me.spike?'Spikeball':me.treble?'Treble':me.twin?'Twin':'Basic'}`,bx+bw/2,h-44,15);
+  else if((me.twin||me.spike||me.attract||me.wreck||me.saw||me.back||me.sticky)&&!me.chosen2)text(me.lvl<30?`Tier 2 tanks unlock at level 30 (${30-me.lvl} to go)`:'Tier 2 tank choices unlocked!',bx+bw/2,h-64,12);
+  text(`${me.name}, ${me.magnet?'Magnetizer':me.wind?'Wind Blower':me.sticky?'Sticky':me.dsaw?'Double Saw':me.saw?'Saw':me.dasher?'Dasher':me.dback?'Double Back Shooter':me.back?'Back Shooter':me.drang?'Double Boomerang':me.rang?'Boomerang':me.dtract?'Doublettractor':me.ultra?'Ultrattractor':me.demo?'Demolisher':me.wreck?'Wrecker':me.storm?'Spikestorm':me.attract?'Attractor':me.spike?'Spikeball':me.treble?'Treble':me.twin?'Twin':'Basic'}`,bx+bw/2,h-44,15);
   bar(bx,h-34,bw,20,me.xp/need(me.lvl),'#7656d6');
   text(`Level ${me.lvl}   ${Math.floor(me.xp)}/${need(me.lvl)} XP`,bx+bw/2,h-19,13);
   const ty=!$('evo').hidden||!$('evo2').hidden?(mobile?310:190):mobile?180:64;
@@ -1661,7 +1693,7 @@ function start(){
   say(name+(back?' rejoined':' joined'));
   $('menu').hidden=true;$('ups').hidden=false;$('setBtn').hidden=false;$('leaveBtn').hidden=false;$('hideBtn').hidden=false;$('chatUI').hidden=false;$('chBtn').hidden=false;auto=false;mouse.down=false;$('name').blur();ui();
 }
-const choose=(twin,wreck,spike,attract,rang,saw,back)=>{me.chosen=true;me.sticky=false;me.wind=false;me.back=back||false;me.rang=rang;me.twin=twin;me.wreck=wreck;me.spike=spike;me.attract=attract;me.saw=saw||false;ui()};
+const choose=(twin,wreck,spike,attract,rang,saw,back)=>{me.chosen=true;me.sticky=false;me.wind=false;me.magnet=false;me.back=back||false;me.rang=rang;me.twin=twin;me.wreck=wreck;me.spike=spike;me.attract=attract;me.saw=saw||false;ui()};
 $('attractBtn').onclick=()=>{$('attractBtn').blur();choose(false,false,false,true)};
 $('spikeBtn').onclick=()=>{$('spikeBtn').blur();choose(false,false,true)};
 $('backBtn').onclick=()=>{$('backBtn').blur();choose(false,false,false,false,false,false,true)};
@@ -1673,6 +1705,7 @@ $('twinBtn').onclick=()=>{$('twinBtn').blur();choose(true)};
 $('trebleBtn').onclick=()=>{$('trebleBtn').blur();me.chosen2=true;me.twin=false;me.treble=true;ui()};
 $('ultraBtn').onclick=()=>{$('ultraBtn').blur();me.chosen2=true;me.attract=false;me.ultra=true;ui()};
 $('dtractBtn').onclick=()=>{$('dtractBtn').blur();me.chosen2=true;me.attract=false;me.dtract=true;ui()};
+$('magnetBtn').onclick=()=>{$('magnetBtn').blur();me.chosen2=true;me.attract=false;me.sticky=false;me.magnet=true;ui()};
 $('stay4Btn').onclick=()=>{$('stay4Btn').blur();me.chosen2=true;ui()};
 $('stormBtn').onclick=()=>{$('stormBtn').blur();me.chosen2=true;me.spike=false;me.storm=true;ui()};
 $('demoBtn').onclick=()=>{$('demoBtn').blur();me.chosen2=true;me.demo=true;ui()};
@@ -1796,16 +1829,17 @@ const cards=[
   ['Doublettractor',[[-22,20,50],[2,20,50]],'Tier 2, level 30. Upgrades from Attractor. Tank size 1, two black hole barrels side by side, and two normal-sized black holes inside. Fires two normal black holes at once.'],
   ['Double Boomerang',[[-11,.6,55,3],[11,.6,55,3]],'Tier 2, level 30. Upgrades from Boomerang or Twin. A mix of Twin and Boomerang: tank size 1, two diamond barrels side by side on the front. Fires 2 diamond bullets at once that fly out and then return to you. Despawns and fades after 5 seconds.'],
   ['Sticky',[[-10,20,45,4]],'Tier 1, level 15. (Triep.io Tank) Tank size 1, a dark green barrel with a darker green outline, size 1 (same as Basic). Fires dark green bullets that stick to any shape or tank they hit. Stuck goo deals damage every second for 3 seconds. More Bullet Penetration (and growth penetration) makes it hit more times per second (the same damage per hit), and also makes the bullet stronger against other bullets.'],
-  ['Wind Blower',[[-14,34,40,7]],'Tier 1, level 15. A short, flared white nozzle. Fires 10 white bullets in a burst spread over 1 second. Short range, very little damage, but huge knockback. Plain white bullets (they do not stick); Bullet Penetration works like on every other tank.']
+  ['Wind Blower',[[-14,34,40,7]],'Tier 1, level 15. A short, flared white nozzle. Fires 10 white bullets in a burst spread over 1 second. Short range, very little damage, but huge knockback. Plain white bullets (they do not stick); Bullet Penetration works like on every other tank.'],
+  ['Magnetizer',[[-10,20,45,4]],'Tier 2, level 30. Upgrades from Attractor or Sticky. Dark green barrel and crackling electricity inside the tank. Shoots sticky magnets: they stick to enemy tanks, and pull in nearby tanks, shapes and bullets. Same damage and pull strength as an Attractor black hole, but they look like magnets instead of black holes. Never affects teammates.']
 ].map(([name,barrels,info],ci,arr)=>{
   const d=document.createElement('div');
   d.style.cssText='flex:0 0 210px;font-size:12px';
-  d.style.order=name==='Double Boomerang'?23:name==='Sticky'?13:name==='Wind Blower'?13:name==='Doublettractor'?arr.findIndex(c=>c[0]==='Ultrattractor')*2+1:name==='Back Shooter'?13:ci*2;   // shown right after Saw, the last of the other tier 1 tanks
+  d.style.order=name==='Double Boomerang'?23:name==='Sticky'?13:name==='Wind Blower'?13:name==='Doublettractor'||name==='Magnetizer'?arr.findIndex(c=>c[0]==='Ultrattractor')*2+1:name==='Back Shooter'?13:ci*2;   // shown right after Saw, the last of the other tier 1 tanks
   d.innerHTML=`<canvas width="200" height="200" style="width:200px;height:200px;margin:auto"></canvas><b style="font-size:16px">${name}</b><p>${info}</p>`;
   $('strip').appendChild(d);
-  return{x:d.firstChild.getContext('2d'),barrels,core:name==='Attractor'?1:name==='Ultrattractor'?2:name==='Doublettractor'?3:0};
+  return{x:d.firstChild.getContext('2d'),barrels,core:name==='Attractor'?1:name==='Ultrattractor'?2:name==='Doublettractor'?3:name==='Magnetizer'?4:0};
 });
-[['twinBtn',1,'Twin'],['wreckBtn',2,'Wrecker'],['spikeBtn',3,'Spikeball'],['attractBtn',4,'Attractor'],['dtractBtn',15,'Doublettractor'],['rangBtn',5,'Boomerang'],['backBtn',12,'Back Shooter'],['dbackBtn',13,'Double Back Shooter'],['dasherBtn',14,'Dasher'],['drangBtn',16,'Double Boomerang'],['stickyBtn',17,'Sticky'],['windBtn',18,'Wind Blower'],['stay8Btn',5,'Stay Boomerang'],['stay7Btn',12,'Stay Back Shooter'],['sawBtn',6,'Saw'],['stayBtn',0,'Stay Basic'],['trebleBtn',7,'Treble'],['stay2Btn',1,'Stay Twin'],['stormBtn',8,'Spikestorm'],['stay3Btn',3,'Stay Spikeball'],['ultraBtn',9,'Ultrattractor'],['stay4Btn',4,'Stay Attractor'],['demoBtn',10,'Demolisher'],['stay5Btn',2,'Stay Wrecker'],['dsawBtn',11,'Double Saw'],['stay6Btn',6,'Stay Saw']].forEach(([id,i,label])=>{
+[['twinBtn',1,'Twin'],['wreckBtn',2,'Wrecker'],['spikeBtn',3,'Spikeball'],['attractBtn',4,'Attractor'],['dtractBtn',15,'Doublettractor'],['rangBtn',5,'Boomerang'],['backBtn',12,'Back Shooter'],['dbackBtn',13,'Double Back Shooter'],['dasherBtn',14,'Dasher'],['drangBtn',16,'Double Boomerang'],['stickyBtn',17,'Sticky'],['windBtn',18,'Wind Blower'],['magnetBtn',19,'Magnetizer'],['stay8Btn',5,'Stay Boomerang'],['stay7Btn',12,'Stay Back Shooter'],['sawBtn',6,'Saw'],['stayBtn',0,'Stay Basic'],['trebleBtn',7,'Treble'],['stay2Btn',1,'Stay Twin'],['stormBtn',8,'Spikestorm'],['stay3Btn',3,'Stay Spikeball'],['ultraBtn',9,'Ultrattractor'],['stay4Btn',4,'Stay Attractor'],['demoBtn',10,'Demolisher'],['stay5Btn',2,'Stay Wrecker'],['dsawBtn',11,'Double Saw'],['stay6Btn',6,'Stay Saw']].forEach(([id,i,label])=>{
   $(id).innerHTML=`<canvas width="200" height="200" style="width:98px;height:98px;margin:auto"></canvas>${label}`;
   cards.push({x:$(id).firstChild.getContext('2d'),barrels:cards[i].barrels,core:cards[i].core});
 });
@@ -1847,7 +1881,7 @@ function spin(now){
     for(const[y,h,len,sp]of barrels){
       if(sp===4){x.fillStyle='#2b6a30';x.strokeStyle='#103515';x.fillRect(0,y,len,h);x.strokeRect(0,y,len,h);x.fillStyle='#9aa0ad';x.strokeStyle='#666c7a'}else if(sp===7)windBarrel(x,0);else if(sp===3)rangBarrel(x,0,y,h||1);else if(sp===2)stormBarrel(x,0,len);else if(sp)spikeBarrel(x,0,len);else{x.fillRect(0,y,len,h);x.strokeRect(0,y,len,h)}
     }
-    x.beginPath();x.arc(0,0,R,0,TAU);x.fillStyle='#8b6ae8';x.fill();x.strokeStyle='#4d369a';x.stroke();if(cr===3){core(x,0,-9,0,'#6a2bd6',now/1000,false);core(x,0,9,0,'#6a2bd6',now/1000,false)}else if(cr)core(x,0,0,0,'#6a2bd6',now/1000,cr===2);x.restore();
+    x.beginPath();x.arc(0,0,R,0,TAU);x.fillStyle='#8b6ae8';x.fill();x.strokeStyle='#4d369a';x.stroke();if(cr===3){core(x,0,-9,0,'#6a2bd6',now/1000,false);core(x,0,9,0,'#6a2bd6',now/1000,false)}else if(cr===4)electric(x,0,0,R,now/1000,'#8b6ae8','#4d369a');else if(cr)core(x,0,0,0,'#6a2bd6',now/1000,cr===2);x.restore();
   }
 }
 const CELL=MAP_W/10;
@@ -1917,7 +1951,7 @@ function collide(){
     else if(inWall(b.x,b.y,b.r*.6) && !(b.o && b.o.hack))b.pen=0;
   }
 }
-const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team sticky wind'.split(' ');
+const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo skill brave build rel back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team sticky wind magnet'.split(' ');
 const SHAPE_KEEP='x y hp max total vx vy boss hend dec non sentry sq tri pent hex sept oct rainbow a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
@@ -1934,12 +1968,12 @@ function stepOthers(dt){
 }
 const paint=()=>{for(const[id,m]of MODE_BTNS)$(id).style.opacity=mode===m?1:.45};
 // ---- full save: bullets (all kinds), black holes + who they are pulling, poison ticks, owners, timers, the player ----
-const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind'.split(' ');
+const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind magnet team'.split(' ');
 function refOf(o,sIdx,tset){
   if(!o)return null;
   if(o.id!==undefined&&tset.has(o))return{t:o.id};
-  if(o.ownerShape&&sIdx.has(o.ownerShape))return{s:sIdx.get(o.ownerShape),n:o.name};
-  return{n:o.name};
+  if(o.ownerShape&&sIdx.has(o.ownerShape))return{s:sIdx.get(o.ownerShape),n:o.name,tm:o.team};
+  return{n:o.name,tm:o.team};
 }
 function packTicks(arr,sIdx,tset,now){
   return arr&&arr.length?arr.map(q=>{const d={n:q.n,next:q.next-now,dmg:q.dmg,by:refOf(q.by,sIdx,tset)};if(q.iv)d.iv=q.iv;if(q.st){d.st=1;d.ox=q.ox;d.oy=q.oy;d.r=q.r;if(q.w)d.w=1}return d}):undefined;
@@ -1970,7 +2004,7 @@ function mkResolver(tankList,shapeList){
     if(!r)return{name:'something'};
     if(r.t!==undefined&&byId.has(r.t))return byId.get(r.t);
     if(r.s!==undefined&&shapeList[r.s]){const sh=shapeList[r.s];sh.owner=sh.owner||{name:r.n};sh.owner.ownerShape=sh;return sh.owner}
-    return{name:r.n||'something'};
+    return{name:r.n||'something',team:r.tm};
   };
   const ref=k=>typeof k==='number'?byId.get(k):typeof k==='string'?(k[0]==='t'?byId.get(+k.slice(1)):shapeList[+k.slice(1)]):undefined;
   return{own,ref,byId};
