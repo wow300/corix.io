@@ -616,7 +616,7 @@ function stickTo(b,o,isTank){
   const n=Math.max(3,Math.round(3*(1+.2*L))),iv=3/n;
   const dmg=b.dmg*.55;   // damage per hit never grows with penetration; only the number of hits per second does
   const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy)||1,rr=isTank?tRad(o):srad(o),k=Math.min(1,rr/d);   // sits on the surface
-  (o.ticks=o.ticks||[]).push({n,next:time+iv,dmg,by:b.o,iv,st:1,ox:dx*k,oy:dy*k,r:Math.max(4,b.r*.9),w:!!b.wind});
+  (o.ticks=o.ticks||[]).push({n,next:time+iv,dmg,by:b.o,iv,st:1,ox:dx*k,oy:dy*k,r:Math.max(4,b.r*.9),w:!!b.wind,m:!!b.metal});
 }
 function keepOutOfBases(){
   if(mode!=='teams')return;
@@ -767,8 +767,8 @@ function windShot(t){
 function shoot(t){
   if(t.saw) return;
   if(t.cd>0)return;
-  if(t.wind){t.cd=1+reload(t);t.burst={n:9,next:time+.1};windShot(t);return}   // Wind Blower: 10 bullets spread over 1 second
-  t.cd=reload(t)*(t.demo?2.4:t.wreck?1.4:t.ultra?4:t.dtract||t.attract||t.magnet?2:t.storm?2.2:1);
+  if(t.wind){t.cd=1;t.burst={n:9,next:time+.1};windShot(t);return}   // Wind Blower: 10 bullets spread over 1 second
+  t.cd=reload(t)*(t.demo?2.4:t.wreck?1.4:t.ultra?4:t.dtract||t.attract?2:t.storm?2.2:1);
   t.kick=1;t.vx-=Math.cos(t.a)*(t.demo?115:t.wreck?75:40);t.vy-=Math.sin(t.a)*(t.demo?115:t.wreck?75:40);
   if(t.dasher){t.vx+=Math.cos(t.a)*240;t.vy+=Math.sin(t.a)*240}   // Dasher: its 2 back barrels push it forward (2 x 120)
   const gsc=gs(t),gr=R*gsc;
@@ -781,7 +781,7 @@ function shoot(t){
     bullets.push({giant:true,rot0:rnd(0,TAU),p:pl(t),r:14*gsc,o:t,x:sx+c*gr*2.2,y:sy+n*gr*2.2,vx:c*v,vy:n*v,dmg:dm*1.5*hd,pen:20*(1+.3*pl(t))*gsc,life:1,sd:dm*.6*hd,ss:bspd(t)*1.5,sv:bspd(t)*.85,dir:a,gsc,hits:new Set()});
     return;
   }
-  if(t.attract||t.ultra||t.dtract||t.magnet){
+  if(t.attract||t.ultra||t.dtract){
     const u=!!t.ultra,a=t.a+rnd(-.03,.03),v=bspd(t)*1.1,c=Math.cos(a),n=Math.sin(a);
     for(const off of t.dtract?[-11*gsc,11*gsc]:[0]){
     let hx=sx+c*gr*(u?2.2:2)-n*off,hy=sy+n*gr*(u?2.2:2)+c*off;
@@ -792,7 +792,7 @@ function shoot(t){
   }
   for(const ba of t.back?[0,Math.PI]:[0]){
   const a=t.a+ba+rnd(-.03,.03),v=bspd(t)*(t.demo?.55:t.wreck?.7:t.spike?.85:1);
-  for(const off of t.treble?[-14.5*gsc,0,14.5*gsc]:t.twin||t.dback||t.drang||(t.dasher&&ba)?[-11*gsc,11*gsc]:[0])bullets.push({p:pl(t),r:(t.treble?7:t.demo?19:t.wreck?13.5:9)*gsc,o:t,x:sx+Math.cos(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)-Math.sin(a)*off,y:sy+Math.sin(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)+Math.cos(a)*off,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:12*(1+.22*t.s[0])*(t.demo?2.4:t.wreck?1.5:1)*hd,pen:20*(1+.3*pl(t))*(t.demo?6:t.wreck?3:1)*gsc,life:t.rang?5:t.spike?1.1:1.8,rang:!!t.rang,boom:!!t.spike,sticky:!!t.sticky,dir:a,ss:bspd(t)*1.5,gsc,hits:new Set()});
+  for(const off of t.treble?[-14.5*gsc,0,14.5*gsc]:t.twin||t.dback||t.drang||(t.dasher&&ba)?[-11*gsc,11*gsc]:[0])bullets.push({p:pl(t),r:(t.treble?7:t.demo?19:t.wreck?13.5:9)*gsc,o:t,x:sx+Math.cos(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)-Math.sin(a)*off,y:sy+Math.sin(a)*gr*(t.demo?2.4:t.wreck?2.1:1.8)+Math.cos(a)*off,vx:Math.cos(a)*v,vy:Math.sin(a)*v,dmg:12*(1+.22*t.s[0])*(t.demo?2.4:t.wreck?1.5:1)*hd,pen:20*(1+.3*pl(t))*(t.demo?6:t.wreck?3:1)*gsc,life:t.rang?5:t.spike?1.1:1.8,rang:!!t.rang,boom:!!t.spike,sticky:!!(t.sticky||t.magnet),metal:!!t.magnet,dir:a,ss:bspd(t)*1.5,gsc,hits:new Set()});
   }
 }
 
@@ -1279,7 +1279,7 @@ function update(dt){
     for(const q of sh.ticks)if(q.n>0&&time>=q.next){q.next=time+(q.iv||.14);q.n--;hurtShape(i,q.dmg,q.by);if(sh.hp<=0)break}
     sh.ticks=sh.ticks.filter(q=>q.n>0);
   }
-  for(const b of bullets)if(b.pen<=0)ghosts.push({sk:b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,sa:b.giant?b.rot0+time*5:Math.atan2(b.vy,b.vx),x:b.x,y:b.y,vx:b.vx*.35,vy:b.vy*.35,r:b.r,f:b.rainbow?`hsl(${time*80%360},85%,58%)`:b.octo?'#c2185b':b.wind?'#f7f9fc':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',l:b.rainbow?`hsl(${time*80%360},85%,30%)`:b.octo?'#880e4f':b.wind?'#aab4c3':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',a:1});
+  for(const b of bullets)if(b.pen<=0)ghosts.push({sk:b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,sa:b.giant?b.rot0+time*5:Math.atan2(b.vy,b.vx),x:b.x,y:b.y,vx:b.vx*.35,vy:b.vy*.35,r:b.r,f:b.rainbow?`hsl(${time*80%360},85%,58%)`:b.octo?'#c2185b':b.wind?'#f7f9fc':b.metal?'#a6adb8':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',l:b.rainbow?`hsl(${time*80%360},85%,30%)`:b.octo?'#880e4f':b.wind?'#aab4c3':b.metal?'#5a616d':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',a:1});
   bullets=bullets.filter(b=>b.life>0&&b.pen>0);
   bullets.push(...spikes);
   if(time>nextShape){
@@ -1587,7 +1587,7 @@ function draw(){
     if(b.hole){holeFX(b,clamp(b.life,0,1));continue}
     const lf=b.rang?clamp(b.life/1,0,1):clamp(b.life/.35,0,1);
     g.globalAlpha=lf;
-    bshape(b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,b.x,b.y,b.r*(2.2-1.2*lf),b.rainbow?rainbowFill(b.x,b.y,b.r*2):b.octo?'#c2185b':b.wind?'#f7f9fc':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',b.rainbow?`hsl(${time*80%360},85%,30%)`:b.octo?'#880e4f':b.wind?'#aab4c3':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',b.giant?b.rot0+time*5:b.boom?time*5:b.rang?time*9:Math.atan2(b.vy,b.vx))
+    bshape(b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,b.x,b.y,b.r*(2.2-1.2*lf),b.rainbow?rainbowFill(b.x,b.y,b.r*2):b.octo?'#c2185b':b.wind?'#f7f9fc':b.metal?'#a6adb8':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',b.rainbow?`hsl(${time*80%360},85%,30%)`:b.octo?'#880e4f':b.wind?'#aab4c3':b.metal?'#5a616d':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',b.giant?b.rot0+time*5:b.boom?time*5:b.rang?time*9:Math.atan2(b.vy,b.vx))
   }
   g.globalAlpha=1;
   for(const f of ghosts){
@@ -1624,7 +1624,7 @@ function draw(){
     }
   }
   // Sticky goo stuck to tanks and shapes (fades out over its last half second)
-  const stuckFX=o=>{if(!o.ticks)return;for(const q of o.ticks){if(!q.st||q.n<=0)continue;const al=clamp(((q.n-1)*q.iv+Math.max(0,q.next-time))/.5,0,1);g.globalAlpha=al;circle(o.x+q.ox,o.y+q.oy,q.r*(1+(1-al)*1.2),q.w?'#f7f9fc':'#1f6b2a',q.w?'#aab4c3':'#0c3a14',3)}g.globalAlpha=1};
+  const stuckFX=o=>{if(!o.ticks)return;for(const q of o.ticks){if(!q.st||q.n<=0)continue;const al=clamp(((q.n-1)*q.iv+Math.max(0,q.next-time))/.5,0,1);g.globalAlpha=al;circle(o.x+q.ox,o.y+q.oy,q.r*(1+(1-al)*1.2),q.w?'#f7f9fc':q.m?'#a6adb8':'#1f6b2a',q.w?'#aab4c3':q.m?'#5a616d':'#0c3a14',3)}g.globalAlpha=1};
   for(const t of tanks)stuckFX(t);for(const sh of shapes)stuckFX(sh);
   for(const t of tanks){
     const live=t.chat&&t.chat.until>time;
@@ -1830,8 +1830,8 @@ const cards=[
   ['Doublettractor',[[-22,20,50],[2,20,50]],'Tier 2, level 30. Upgrades from Attractor. Tank size 1, two black hole barrels side by side, and two normal-sized black holes inside. Fires two normal black holes at once.'],
   ['Double Boomerang',[[-11,.6,55,3],[11,.6,55,3]],'Tier 2, level 30. Upgrades from Boomerang or Twin. A mix of Twin and Boomerang: tank size 1, two diamond barrels side by side on the front. Fires 2 diamond bullets at once that fly out and then return to you. Despawns and fades after 5 seconds.'],
   ['Sticky',[[-10,20,45,4]],'Tier 1, level 15. (Triep.io Tank) Tank size 1, a dark green barrel with a darker green outline, size 1 (same as Basic). Fires dark green bullets that stick to any shape or tank they hit. Stuck goo deals damage every second for 3 seconds. More Bullet Penetration (and growth penetration) makes it hit more times per second (the same damage per hit), and also makes the bullet stronger against other bullets.'],
-  ['Wind Blower',[[-14,34,40,7]],'Tier 1, level 15. A short, flared white nozzle. Fires 10 white bullets in a burst spread over 1 second. Short range, very little damage, but huge knockback. Plain white bullets (they do not stick); Bullet Penetration works like on every other tank.'],
-  ['Magnetizer',[[-10,20,45,4]],'Tier 2, level 30. Upgrades from Attractor or Sticky. Dark green barrel and crackling electricity inside the tank. Shoots sticky magnets: they stick to enemy tanks, and pull in nearby tanks, shapes and bullets. Same damage and pull strength as an Attractor black hole, but they look like magnets instead of black holes. Never affects teammates.']
+  ['Wind Blower',[[-14,34,40,7]],'Tier 1, level 15. A short, flared white nozzle. Fires 10 white bullets spread over every second, with no wait between bursts. Short range, very little damage, but huge knockback. Plain white bullets (they do not stick); Bullet Penetration works like on every other tank.'],
+  ['Magnetizer',[[-10,20,45,4]],'Tier 2, level 30. Upgrades from Attractor or Sticky. Dark green barrel and crackling dark electricity inside the tank. Shoots metal gray sticky bullets that stick to tanks and shapes and keep hurting them, with Bullet Penetration giving more hits per second (same damage per hit).']
 ].map(([name,barrels,info],ci,arr)=>{
   const d=document.createElement('div');
   d.style.cssText='flex:0 0 210px;font-size:12px';
@@ -1969,7 +1969,7 @@ function stepOthers(dt){
 }
 const paint=()=>{for(const[id,m]of MODE_BTNS)$(id).style.opacity=mode===m?1:.45};
 // ---- full save: bullets (all kinds), black holes + who they are pulling, poison ticks, owners, timers, the player ----
-const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind magnet team'.split(' ');
+const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind magnet team metal'.split(' ');
 function refOf(o,sIdx,tset){
   if(!o)return null;
   if(o.id!==undefined&&tset.has(o))return{t:o.id};
@@ -1977,7 +1977,7 @@ function refOf(o,sIdx,tset){
   return{n:o.name,tm:o.team};
 }
 function packTicks(arr,sIdx,tset,now){
-  return arr&&arr.length?arr.map(q=>{const d={n:q.n,next:q.next-now,dmg:q.dmg,by:refOf(q.by,sIdx,tset)};if(q.iv)d.iv=q.iv;if(q.st){d.st=1;d.ox=q.ox;d.oy=q.oy;d.r=q.r;if(q.w)d.w=1}return d}):undefined;
+  return arr&&arr.length?arr.map(q=>{const d={n:q.n,next:q.next-now,dmg:q.dmg,by:refOf(q.by,sIdx,tset)};if(q.iv)d.iv=q.iv;if(q.st){d.st=1;d.ox=q.ox;d.oy=q.oy;d.r=q.r;if(q.w)d.w=1;if(q.m)d.m=1}return d}):undefined;
 }
 function packBullet(b,sIdx,tset){
   const d={};
@@ -2102,7 +2102,7 @@ function loadWorld(){
     if(w.ghosts)ghosts=w.ghosts.map(g=>({...g}));
     if(w.feed)feed=w.feed.map(f=>({s:f.s,until:time+f.left}));
     if(w.gone)gone=w.gone.slice();
-    for(const[o,d]of pairs)if(d.ticks)o.ticks=d.ticks.map(q=>({n:q.n,next:time+q.next,dmg:q.dmg,by:rv.own(q.by),iv:q.iv,st:q.st,ox:q.ox,oy:q.oy,r:q.r,w:q.w}));
+    for(const[o,d]of pairs)if(d.ticks)o.ticks=d.ticks.map(q=>({n:q.n,next:time+q.next,dmg:q.dmg,by:rv.own(q.by),iv:q.iv,st:q.st,ox:q.ox,oy:q.oy,r:q.r,w:q.w,m:q.m}));
     if(w.bullets)bullets=unpackBullets(w.bullets,rv,shapes);
     keepOutOfBases();
     if(w.tm){nextShape=time+w.tm.ns;nextJoin=time+w.tm.nj;nextLeave=time+w.tm.nl;respawns=(w.tm.rs||[]).map(r=>time+r)}
