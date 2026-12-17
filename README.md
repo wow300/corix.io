@@ -1,1 +1,1 @@
-New update! added a new tier 1 tank again. V2
+New update! added a new tier 1 tank again. V3.0
