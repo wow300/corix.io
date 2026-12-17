@@ -148,7 +148,7 @@ const NEWMSG=["I'm new to this game","I'm new to chat menu"];
 const chatLog=[],memo={},memoKills={};
 const pf=a=>{const rec=chatLog.slice(-8).map(c=>c.s),f=a.filter(x=>!rec.includes(x));return pick(f.length?f:a)};
 const allied=(a,b)=>!!a&&!!b&&(a.ally===b||b.ally===a||(!!a.team&&a.team===b.team));
-const holeAlly=(b,t)=>!!t&&(allied(b.o,t)||(mode==='teams'&&!!b.team&&t.team===b.team));   // black holes / magnets never touch allies (uses the team stamped on the hole, so it still works after its owner dies or respawns)
+const holeAlly=(b,t)=>mode==='teams'&&!!t&&((!!b.team&&t.team===b.team)||(!!b.o&&!!b.o.team&&t.team===b.o.team));   // black holes / magnets only spare teammates in Teams mode (uses the team stamped on the hole, so it still works after its owner dies or respawns); in other modes they pull everyone
 const purpleSide=t=>mode==='teams'&&t&&t.team?t.team==='P':t===me;   // purple = your colour, or the purple team in Teams
 const TEAM_BW=18,TEAM_EDGE=700;   // half the thickness of a team border line, and how far in from each edge it sits
 const rel=(a,o)=>(a.rel&&o&&a.rel[o.name])||0;
@@ -1253,6 +1253,7 @@ function update(dt){
     for(let j=i+1;j<bullets.length&&a.pen>0&&a.life>0;j++){
       const b=bullets[j];
       if(a.o===b.o||b.pen<=0||b.life<=0||a.hole||b.hole)continue;
+      if(mode==='teams'&&a.o&&b.o&&a.o.team&&a.o.team===b.o.team)continue;   // teammates' bullets pass through each other
       const x=a.x-b.x,y=a.y-b.y,vx=(a.vx-b.vx)*dt,vy=(a.vy-b.vy)*dt,k=clamp((x*vx+y*vy)/(vx*vx+vy*vy||1),0,1);
       if(Math.hypot(x-vx*k,y-vy*k)>a.r+b.r)continue;
       const ah=a.pen,bh=b.pen;
@@ -1329,10 +1330,10 @@ function update(dt){
     }
     s.tcd=s.tcd||[.14,.27,.41,.55];s.tk=s.tk||[0,0,0,0];s.ta=s.ta||[-1.57,-1.57,-1.57,-1.57];
     s.owner=s.owner||{name:'a Square Destroyer'};s.owner.ownerShape=s;
-    if(foe&&fd>1){const k=Math.min(1,dt*10),ca=Math.atan2(foe.y-s.y,foe.x-s.x);s.vx=(s.vx||0)+(Math.cos(ca)*160-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*160-(s.vy||0))*k}
+    if(foe&&fd>1){const k=Math.min(1,dt*2.2),ca=Math.atan2(foe.y-s.y,foe.x-s.x);s.vx=(s.vx||0)+(Math.cos(ca)*200-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*200-(s.vy||0))*k}   // low steering rate + low friction (below) = it slides through turns instead of snapping
     else{   // nobody in view: drift slowly instead of chasing across the map
       s.wt=(s.wt||0)-dt;if(s.wt<=0){s.wt=rnd(3,7);s.wa=rnd(0,TAU)}
-      const k=Math.min(1,dt*3);s.vx=(s.vx||0)+(Math.cos(s.wa||0)*45-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(s.wa||0)*45-(s.vy||0))*k;
+      const k=Math.min(1,dt*1.2);s.vx=(s.vx||0)+(Math.cos(s.wa||0)*70-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(s.wa||0)*70-(s.vy||0))*k;
     }
     for(let k=0;k<4;k++){
       const cx=s.x+(k%2?1:-1)*r,cy=s.y+(k<2?-1:1)*r;
@@ -1394,7 +1395,7 @@ function update(dt){
   for(const s of shapes)if(s.vx||s.vy){
     const sr=Math.min(srad(s),W/2-2);
     s.x=clamp(s.x+s.vx*dt,sr,W-sr);s.y=clamp(s.y+s.vy*dt,sr,W-sr);
-    s.vx*=slow;s.vy*=slow;
+    const sl=s.boss?Math.exp(-.8*dt):slow;s.vx*=sl;s.vy*=sl;   // Square Destroyer keeps its momentum (slides)
   }
   for(const f of ghosts){f.a-=dt*2;f.x+=(f.vx||0)*dt;f.y+=(f.vy||0)*dt;if(f.vx||f.vy){f.vx*=Math.exp(-6*dt);f.vy*=Math.exp(-6*dt)}}
   ghosts=ghosts.filter(f=>f.a>0);
