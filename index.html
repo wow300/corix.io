@@ -1198,7 +1198,16 @@ function update(dt){
     for(let i=0;i<shapes.length;i++){
       const s=shapes[i],dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy),min=tRad(t)+srad(s);
       if(d>=min||d===0)continue;
-      t.x+=dx/d*(min-d);t.y+=dy/d*(min-d);t.vx+=dx/d*90;t.vy+=dy/d*90;
+      {   // tanks push shapes: the overlap is shared by mass (radius squared), so small shapes get shoved away and big ones barely move, and a shoved shape keeps sliding
+        const nx=dx/d,ny=dy/d,ov=min-d,mt=tRad(t)*tRad(t),ms=srad(s)*srad(s)*(s.boss?2:1),tsh=ms/(mt+ms),ssh=mt/(mt+ms),sr2=Math.min(srad(s),W/2-2);
+        const cl=Math.max(0,-((t.vx-(s.vx||0))*nx+(t.vy-(s.vy||0))*ny));   // how fast the tank is closing in on the shape
+        t.x+=nx*ov*tsh;t.y+=ny*ov*tsh;
+        s.x=clamp(s.x-nx*ov*ssh,sr2,W-sr2);s.y=clamp(s.y-ny*ov*ssh,sr2,W-sr2);
+        const d2=Math.hypot(t.x-s.x,t.y-s.y);if(d2>0&&d2<min){t.x+=(t.x-s.x)/d2*(min-d2);t.y+=(t.y-s.y)/d2*(min-d2)}   // a shape stuck against the wall still blocks the tank
+        t.vx+=nx*90*tsh;t.vy+=ny*90*tsh;
+        const q=mt/ms,kick=Math.min(5,1+.6*Math.sqrt(q))*(.8+.2*tRad(t)/R);   // lighter shapes and bigger tanks give a bigger kick
+        s.vx=(s.vx||0)-nx*(cl*1.1+40)*ssh*kick;s.vy=(s.vy||0)-ny*(cl*1.1+40)*ssh*kick;
+      }
       if(s.boss){if((t.bossT||0)>time)continue;t.bossT=time+.3}   // Square Destroyer: contact damage at most every 0.3s per tank
       hurtShape(i,bodyDmg(t),t);
       t.hit=.1;t.hp-=bodyDmg(t)*.4+shapeBody(s);
