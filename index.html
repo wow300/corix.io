@@ -1493,39 +1493,7 @@ function update(dt){
       bullets.push({sentry:true,octo:true,ownerShape:s,rainbow:!!s.rainbow,p:0,r:7*sg,o:s.owner,x:px,y:py,vx:Math.cos(d)*v,vy:Math.sin(d)*v,dmg:(s.rainbow?12:6)*sg,pen:10*sg,life:2.4,hits:new Set()});
     }
   }
-  {
-    let G=300;for(const s of shapes){const sr=srad(s);if(sr>G)G=sr;}
-    const cols=Math.ceil(W/G),grid=new Map();
-    for(let i=0;i<shapes.length;i++){
-      const s=shapes[i],k=Math.floor(s.y/G)*cols+Math.floor(s.x/G);
-      let arr=grid.get(k);if(!arr)grid.set(k,arr=[]);arr.push(i);
-    }
-    for(let i=0;i<shapes.length;i++){
-      const a=shapes[i],ra=srad(a),ax=Math.floor(a.x/G),ay=Math.floor(a.y/G);
-      for(let gx=ax-1;gx<=ax+1;gx++)for(let gy=ay-1;gy<=ay+1;gy++){
-        if(gx<0||gy<0||gx>=cols)continue;
-        const arr=grid.get(gy*cols+gx);
-        if(!arr)continue;
-        for(const j of arr){
-          if(j<=i)continue;
-          const b=shapes[j],rb=srad(b);
-          const dx=b.x-a.x,dy=b.y-a.y,min=ra+rb,d2=dx*dx+dy*dy;
-          if(d2>=min*min)continue;
-          if(d2<1e-6){
-            const ang=rnd(0,TAU);
-            a.x-=Math.cos(ang)*.5;a.y-=Math.sin(ang)*.5;
-            b.x+=Math.cos(ang)*.5;b.y+=Math.sin(ang)*.5;
-            continue;
-          }
-          const d=Math.sqrt(d2),p=(min-d)/2/d;
-          a.x-=dx*p;a.y-=dy*p;b.x+=dx*p;b.y+=dy*p;
-          const ux=dx/d*40,uy=dy/d*40;
-          a.vx=(a.vx||0)-ux;a.vy=(a.vy||0)-uy;
-          b.vx=(b.vx||0)+ux;b.vy=(b.vy||0)+uy;
-        }
-      }
-    }
-  }
+  // shapes never collide with each other (bosses included): no pushing, no separating
   const slow=Math.exp(-3*dt);
   for(const s of shapes)if(s.vx||s.vy){
     const sr=Math.min(srad(s),W/2-2);
@@ -1603,11 +1571,11 @@ function bladeSaw(c,x,h,sf,sl,spin){
   c.restore();
 }
 // Trapper: the Basic barrel with two dark gray bands, one at the front and one in the middle
-function trapBarrel(c,back,len,outline){
+function trapBarrel(c,back,len,outline,nearBand=.6){
   const fs=c.fillStyle,ss=c.strokeStyle,lw=c.lineWidth;
   c.fillRect(-back,-10,len,20);if(outline)c.strokeRect(-back,-10,len,20);
   c.fillStyle='#4a4f5b';c.strokeStyle='#23262d';c.lineWidth=2;   // two thin dark lines (the part of the barrel outside the body is short, so they sit close together)
-  for(const bx of[-back+len*.6,-back+len-7]){c.fillRect(bx,-10,6,20);c.strokeRect(bx,-10,6,20)}
+  for(const bx of[-back+len*nearBand,-back+len-7]){c.fillRect(bx,-10,6,20);c.strokeRect(bx,-10,6,20)}
   c.fillStyle=fs;c.strokeStyle=ss;c.lineWidth=lw;
 }
 function spikeBarrel(c,back,len){
@@ -1795,11 +1763,11 @@ function draw(){
   for(const s of shapes){
     const r=srad(s);
     if(s.boss){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<4;k++){g.save();g.translate(s.x+(k%2?1:-1)*r,s.y+(k<2?-1:1)*r);g.rotate((s.ta||[])[k]||0);const bk=-((s.tk||[])[k]||0)*9;g.fillRect(bk,-10*sg,R*1.8*sg,20*sg);g.strokeRect(bk,-10*sg,R*1.8*sg,20*sg);g.restore()}}
-    if(s.tpist){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<3;k++){const va=k*TAU/3-Math.PI/2;g.save();g.translate(s.x+Math.cos(va)*r*1.3,s.y+Math.sin(va)*r*1.3);g.rotate((s.ta||[])[k]||0);g.scale(sg,sg);trapBarrel(g,((s.tk||[])[k]||0)*9,R*1.8,true);g.restore()}}
+    if(s.tpist){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<3;k++){const va=k*TAU/3-Math.PI/2;g.save();g.translate(s.x+Math.cos(va)*r*1.3,s.y+Math.sin(va)*r*1.3);g.rotate((s.ta||[])[k]||0);g.scale(sg,sg);trapBarrel(g,((s.tk||[])[k]||0)*9,R*1.8,true,.38);g.restore()}}
     if(s.sentry){g.save();g.translate(s.x,s.y);g.rotate(s.a||0);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=3;const bk=-(s.kick||0)*7;g.fillRect(bk,-4,r*1.9,8);g.strokeRect(bk,-4,r*1.9,8);g.restore()}
     const fl=s.rainbow&&!(s.hit>0)?rainbowFill(s.x,s.y,r):null,ln=s.rainbow?`hsl(${time*80%360},85%,30%)`:null,C=(f,l)=>[s.hit>0?'#fff':fl||f,ln||l];
     if(s.dodec)halfPoly(s.x,s.y,r,12,s.hit>0);else if(s.tpist)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
-    if(s.tpist){const sg=shapeGrowth(s),bk=((s.tk||[])[3]||0)*9;g.save();g.translate(s.x,s.y);g.rotate((s.ta||[])[3]||0);g.scale(sg,sg);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;g.lineJoin='round';g.fillRect(-bk,-14,R*1.8*1.7,28);g.strokeRect(-bk,-14,R*1.8*1.7,28);g.fillStyle='#4a4f5b';g.strokeStyle='#23262d';g.lineWidth=2;g.fillRect(R*1.8*1.7-14-bk,-14,8,28);g.strokeRect(R*1.8*1.7-14-bk,-14,8,28);g.beginPath();g.arc(0,0,14,0,TAU);g.fillStyle='#7d8392';g.fill();g.lineWidth=3;g.strokeStyle='#4a4f5b';g.stroke();g.restore()}
+    if(s.tpist){const sg=shapeGrowth(s),bk=((s.tk||[])[3]||0)*9;g.save();g.translate(s.x,s.y);g.rotate((s.ta||[])[3]||0);g.scale(sg,sg);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;g.lineJoin='round';g.fillRect(-bk,-14,R*1.8*1.7,28);g.strokeRect(-bk,-14,R*1.8*1.7,28);g.beginPath();g.arc(0,0,14,0,TAU);g.fillStyle='#7d8392';g.fill();g.lineWidth=3;g.strokeStyle='#4a4f5b';g.stroke();g.restore()}
     bar(s.x-r-3,s.y+r+4,r*2+6,4,s.hp/((s.max||1)*shapeGrowth(s)),'#5fd07a');
   }
   for(const b of bullets){
@@ -2430,4 +2398,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden||!$('evo3').hidden)spin(now);requestAnimationFrame(loop);
 });
-  </script>
+               </script>
