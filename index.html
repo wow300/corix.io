@@ -238,7 +238,7 @@ function openPicker(id){
   const h=document.createElement('div');h.className='chead';h.textContent=tpl.ui+' - pick a tank';box.appendChild(h);
   for(const t of tanks.filter(t=>t!==me).sort((a,b)=>d(a)-d(b))){
     const b=document.createElement('button');
-    b.textContent=`${(allied(t,me)&&!t.peaceful)?'♥ ':''}${t.name} · Lv ${t.lvl}`;
+    b.textContent=`${t.name} · Lv ${t.lvl}`;
     b.onclick=()=>{box.hidden=true;b.blur();sayChat(tpl.f(t.name))};
     box.appendChild(b);
   }
