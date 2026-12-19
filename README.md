@@ -1,1 +1,1 @@
-New Update! A new boss has arrived... V6.2
+New Update! There is a new modifier! V6.3
