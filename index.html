@@ -61,7 +61,7 @@ body.nohud #hideBtn{display:none!important}
 <small>WASD to move, mouse to aim, click to shoot, E for auto fire, 1–8 to upgrade, Z/X/C/V for quick chat. On touch, drag left side to move and right side to shoot.</small>
 </div></div>
 <button id="chBtn" hidden style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 10px;font-size:12px;z-index:2">Shape spawn chances</button>
-<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>⯃ Dodecagon: 1 in 175 (about 0.6%)<br>Size 6, health 5000, 4000 XP. Does not shoot. Half white, half black.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank. Has 4 basic turrets on its corners (same barrel size as a Basic tank) that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>▲ Triangle Trappist (boss): 1 in 250 (0.4%)<br>Size 1.8, health 3250, 4250 XP. Chases the nearest tank. Has 3 trapper barrels on its corners that lay red star-shaped traps and 1 wrecker barrel in the middle that shoots big red bullets (18 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon, Rainbow Square Destroyer or Rainbow Triangle Trappist shoots rainbow bullets for 2× damage.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
+<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>⯃ Dodecagon: 1 in 175 (about 0.6%)<br>Size 6, health 5000, 4000 XP. Does not shoot. Half white, half black.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank. Has 4 basic turrets on its corners (same barrel size as a Basic tank) that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>▲ Triangle Trappist (boss): 1 in 250 (0.4%)<br>Size 1.8, health 3250, 4250 XP. Chases the nearest tank. Has 3 trapper barrels on its corners that lay red star-shaped traps and 1 wrecker barrel in the middle that shoots big red bullets (18 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon, Rainbow Square Destroyer or Rainbow Triangle Trappist shoots rainbow bullets for 2× damage.</p><p>🔴 Rogue: 1 in 75 (about 1.3%)<br>Given to a shape when it spawns (not to bosses). Red with a dark red outline, or a rainbow of reds, oranges and pinks if it is also Rainbow. A Rogue chases nearby tanks and does not wander when it has no target. Bigger shapes see farther but move and turn slower; smaller ones are faster. Its body damage is the same as a normal shape of its size.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
 <div id="pop" hidden style="position:fixed;inset:0;z-index:3;background:#000a;display:flex;overflow-y:auto"><div style="background:var(--card);border-radius:14px;padding:14px;width:min(440px,92vw);box-sizing:border-box;text-align:center;margin:auto"><b>Tanks</b><div id="strip" style="display:flex;gap:10px;overflow-x:auto;touch-action:pan-x;margin:10px 0"></div><button id="closePop">Close</button></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
@@ -195,7 +195,7 @@ const SHAPEMSG=[
   {id:'stole',ui:'Who took my (shape)?!',f:n=>`Who took my ${n}?!`}
 ];
 const SHAPE_NAMES=['Circle','Square','Triangle','Pentagon','Hexagon','Septagon','Octagon','Nonagon','Decagon','Hendecagon','Square Sentry','Square Destroyer'].flatMap(n=>[n,'Rainbow '+n]);
-const shapeName=s=>(s.rainbow?'Rainbow ':'')+(s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle');
+const shapeName=s=>(s.rainbow?'Rainbow ':'')+(s.rogue?'Rogue ':'')+(s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle');
 function parseNamed(s){for(const tpl of NAMED)for(const x of tanks)if(tpl.f(x.name)===s)return{tpl,who:x};return null}
 function parseShape(s){for(const tpl of SHAPEMSG)for(const n of SHAPE_NAMES)if(tpl.f(n)===s)return{tpl,name:n};return null}
 function bestShape(t,range=900){let b=null,bh=0;for(const sh of shapes){if(Math.hypot(sh.x-t.x,sh.y-t.y)>range)continue;const h=sh.max||sh.hp;if(h>bh){b=sh;bh=h}}return b}
@@ -605,14 +605,14 @@ const newShape=(sq,tri,pent,sentry,hex,sept,oct,non,dec,hend,boss,dodec,tpist)=>
   s.max=s.hp;
   return s;
 };
-function halfPoly(x,y,r,n,hit){   // Dodecagon: left half white, right half black
+function halfPoly(x,y,r,n,hit,c1='#fff',c2='#16181d',ln='#808694'){   // Dodecagon: left half white, right half black (Rogue: red and maroon)
   const m=r*1.1;
   g.beginPath();
   for(let i=0;i<n;i++){const a=i*TAU/n-Math.PI/2;g.lineTo(x+Math.cos(a)*m,y+Math.sin(a)*m)}
   g.closePath();
-  g.fillStyle='#fff';g.fill();
-  if(!hit){g.save();g.clip();g.fillStyle='#16181d';g.fillRect(x,y-m-2,m+2,m*2+4);g.restore()}
-  g.lineWidth=3;g.lineJoin='round';g.strokeStyle='#808694';g.stroke();
+  g.fillStyle=hit?'#fff':c1;g.fill();
+  if(!hit){g.save();g.clip();g.fillStyle=c2;g.fillRect(x,y-m-2,m+2,m*2+4);g.restore()}
+  g.lineWidth=3;g.lineJoin='round';g.strokeStyle=ln;g.stroke();
 }
 function triangle(x,y,r,fill,line,n=3){
   g.beginPath();
@@ -653,18 +653,84 @@ function keepOutOfBases(){
 }
 // is this point behind the OTHER team's border, where this tank can neither walk nor shoot?
 const behindEnemyBorder=(t,x)=>mode==='teams'&&!!t.team&&(t.team==='P'?x>W-TEAM_EDGE-TEAM_BW:x<TEAM_EDGE+TEAM_BW);
+// Bosses with nobody in view wander smartly: each new direction really differs from the last one, never points into a map edge, a base or a maze wall, and the barrels turn toward where the boss is going.
+function bossWander(s,dt,sg){
+  const sr=srad(s),lo=(mode==='teams'?TEAM_EDGE+TEAM_BW:0)+sr+40,hi=(mode==='teams'?W-TEAM_EDGE-TEAM_BW:W)-sr-40;
+  const blocked=a=>{const x=s.x+Math.cos(a)*(sr+140),y=s.y+Math.sin(a)*(sr+140);return x<lo||x>hi||y<sr+40||y>W-sr-40||(walls.length&&inWall(x,y,sr))};
+  s.wt=(s.wt||0)-dt;s.wre=(s.wre||0)-dt;
+  if(s.wa===undefined)s.wa=rnd(0,TAU);
+  if(s.wt<=0||(s.wre<=0&&blocked(s.wa))){   // time for a new direction, or the current one is about to hit something
+    s.wt=rnd(3,7);s.wre=.5;
+    let best=null;
+    for(let i=0;i<14&&best===null;i++){const a=s.wa+rnd(.6,2.6)*(Math.random()<.5?-1:1);if(!blocked(a))best=a}
+    s.wa=best===null?Math.atan2(W/2-s.y,W/2-s.x):best;   // boxed in: head back toward the middle
+  }
+  const k=Math.min(1,dt*1.2),sp=70/Math.pow(sg,.6);
+  s.vx=(s.vx||0)+(Math.cos(s.wa)*sp-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(s.wa)*sp-(s.vy||0))*k;
+}
+function idleAim(s,k,dt,tr){   // no target: turn the barrel toward where the boss is moving (a little looking around too)
+  if(Math.hypot(s.vx||0,s.vy||0)<8)return;
+  const want=Math.atan2(s.vy,s.vx)+Math.sin(time*.9+k*2)*.35,d=Math.atan2(Math.sin(want-s.ta[k]),Math.cos(want-s.ta[k]));
+  s.ta[k]+=clamp(d,-tr*dt*.6,tr*dt*.6);
+}
+// Pushes every overlapping pair of shapes fully apart (sweep along x, so it stays cheap with hundreds of shapes). Heavier (bigger) shapes move less.
+function separateShapes(iters){
+  const n=shapes.length;if(n<2)return;
+  for(let it=0;it<iters;it++){
+    const arr=shapes.slice().sort((a,b)=>a.x-b.x);
+    let maxR=0;for(const s of arr){const r=srad(s);s._r=r;if(r>maxR)maxR=r}
+    let moved=false;
+    for(let i=0;i<n;i++){
+      const a=arr[i],ra=a._r;
+      for(let j=i+1;j<n;j++){
+        const b=arr[j];
+        if(b.x-a.x>ra+maxR)break;
+        const min=ra+b._r,dx=b.x-a.x,dy=b.y-a.y;
+        if(Math.abs(dy)>=min)continue;
+        const d2=dx*dx+dy*dy;if(d2>=min*min)continue;
+        let d=Math.sqrt(d2),nx,ny;
+        if(d<1e-3){const an=Math.random()*TAU;nx=Math.cos(an);ny=Math.sin(an);d=0}else{nx=dx/d;ny=dy/d}
+        const ov=min-d+.01,ma=ra*ra*(a.boss||a.tpist?2:1),mb=b._r*b._r*(b.boss||b.tpist?2:1),sa=mb/(ma+mb),sb=ma/(ma+mb);
+        a.x-=nx*ov*sa;a.y-=ny*ov*sa;b.x+=nx*ov*sb;b.y+=ny*ov*sb;
+        moved=true;
+      }
+    }
+    for(const s of shapes){const r=Math.min(s._r||srad(s),W/2-2);s.x=clamp(s.x,r,W-r);s.y=clamp(s.y,r,W-r)}
+    if(!moved)break;
+  }
+}
+// finds a spot for a new shape that touches no other shape (and no wall); false if the map is too crowded
+function placeShapeFree(s,lo=20,hi=W-20,ylo=20,yhi=W-20){
+  const r=srad(s);
+  for(let k=0;k<80;k++){
+    const x=rnd(lo,hi),y=rnd(ylo,yhi);
+    if(walls.length&&inWall(x,y,r))continue;
+    if(shapes.some(o=>Math.hypot(o.x-x,o.y-y)<r+srad(o)+2))continue;
+    s.x=x;s.y=y;return true;
+  }
+  return false;
+}
 function placeBoss(s){
   const pad=R*2*2.2;   // the body plus its corner turrets
   const lo=mode==='teams'?TEAM_EDGE+TEAM_BW+pad:pad,hi=mode==='teams'?W-TEAM_EDGE-TEAM_BW-pad:W-pad;
   for(let k=0;k<80;k++){
     const x=rnd(lo,hi),y=rnd(pad,W-pad);
     if(walls.length&&inWall(x,y,pad))continue;
+    const rb=srad(s);if(shapes.some(o=>Math.hypot(o.x-x,o.y-y)<rb+srad(o)+2))continue;
     s.x=x;s.y=y;return true;
   }
   return false;
 }
 const rad=s=>R*(s.tpist?1.8:s.boss?2:s.dodec?6:s.hend?5:s.dec?4:s.non?3:s.oct?2.5:s.sept?1.8:s.hex?1.5:s.pent?.8:s.tri?.3:s.sq?.5:.2);
 const srad=s=>rad(s)*shapeGrowth(s);
+// Rogue modifier: low friction so every Rogue slides through its turns; big ones are heavy (slow steering), small ones snappy
+const rogueFr=s=>clamp(.6+.1*srad(s)/R,.6,1.3);
+const rogueHue=(o=0)=>(330+65*(.5+.5*Math.sin(time*2+o)))%360;   // pink -> red -> orange
+function rogueFill(x,y,r){   // Rainbow + Rogue: a rainbow of pinks, reds and oranges
+  const gr=g.createLinearGradient(x-r,y-r,x+r,y+r);
+  for(let i=0;i<=6;i++)gr.addColorStop(i/6,`hsl(${rogueHue(i*1.1)},85%,${40+16*(.5+.5*Math.sin(time*1.5+i*2))}%)`);
+  return gr;
+}
 const shapeBody=s=>Math.max(1,rad(s)*.25)*shapeGrowth(s);
 function square(x,y,r,fill,line){g.fillStyle=fill;g.strokeStyle=line;g.lineWidth=3;g.fillRect(x-r,y-r,r*2,r*2);g.strokeRect(x-r,y-r,r*2,r*2)}
 function hurtShape(i,dmg,by){
@@ -684,7 +750,7 @@ function hurtShape(i,dmg,by){
     }
   }
   for(const t of tanks)if(t.sawHitMap)t.sawHitMap.delete(s);
-  ghosts.push({x:s.x,y:s.y,r:srad(s),sq:s.sq,tri:s.tri||s.tpist,pent:s.pent,hex:s.hex,sept:s.sept,oct:s.oct,non:s.non,dec:s.dec,hend:s.hend,dodec:s.dodec,vx:s.vx,vy:s.vy,f:s.rainbow?`hsl(${time*80%360},85%,58%)`:s.hend?'#c79a00':s.dec?'#8be32a':s.non?'#800000':s.oct?'#c2185b':s.sept?'#34b45e':s.hex?'#1aa6bd':s.pent?'#9b5de5':(s.tri||s.tpist)?'#ef4b4b':s.sq?'#ffd93b':'#fff',l:s.rainbow?`hsl(${time*80%360},85%,30%)`:s.hend?'#7d5f00':s.dec?'#4f8a0f':s.non?'#4a0000':s.oct?'#880e4f':s.sept?'#1b7a3c':s.hex?'#0a5c6b':s.pent?'#52248f':(s.tri||s.tpist)?'#8f1f1f':s.sq?'#a88a0c':'#808694',a:1});
+  ghosts.push({x:s.x,y:s.y,r:srad(s),sq:s.sq,tri:s.tri||s.tpist,rg:!!s.rogue,pent:s.pent,hex:s.hex,sept:s.sept,oct:s.oct,non:s.non,dec:s.dec,hend:s.hend,dodec:s.dodec,vx:s.vx,vy:s.vy,f:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,52%)`:`hsl(${time*80%360},85%,58%)`):s.rogue?'#d90f1e':s.hend?'#c79a00':s.dec?'#8be32a':s.non?'#800000':s.oct?'#c2185b':s.sept?'#34b45e':s.hex?'#1aa6bd':s.pent?'#9b5de5':(s.tri||s.tpist)?'#ef4b4b':s.sq?'#ffd93b':'#fff',l:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,24%)`:`hsl(${time*80%360},85%,30%)`):s.rogue?'#5e0a12':s.hend?'#7d5f00':s.dec?'#4f8a0f':s.non?'#4a0000':s.oct?'#880e4f':s.sept?'#1b7a3c':s.hex?'#0a5c6b':s.pent?'#52248f':(s.tri||s.tpist)?'#8f1f1f':s.sq?'#a88a0c':'#808694',a:1});
   releaseGoo(s);
   shapes.splice(i,1);
   if(tanks.includes(by))gain(by,shapeScore(s));
@@ -1216,10 +1282,11 @@ function update(dt){
       }
       if(s.boss||s.tpist){if((t.bossT||0)>time)continue;t.bossT=time+.3}   // Square Destroyer: contact damage at most every 0.3s per tank
       hurtShape(i,bodyDmg(t),t);
-      t.hit=.1;t.hp-=bodyDmg(t)*.4+shapeBody(s);
+      t.hit=.1;if(s.rogue){if((t.rogT||0)>time)continue;t.rogT=time+.3}   // a Rogue keeps pushing into you, so it hurts at most every 0.3s
+      t.hp-=bodyDmg(t)*.4+shapeBody(s);
       if(t.hp<=0){
         const nm = s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle';
-        kill(t, `Crushed by your own ramming of a ${s.rainbow?'Rainbow ':''}${nm}`);
+        kill(t, s.rogue?`Crushed by a ${s.rainbow?'Rainbow ':''}Rogue ${nm}`:`Crushed by your own ramming of a ${s.rainbow?'Rainbow ':''}${nm}`);
         break;
       }
     }
@@ -1388,7 +1455,9 @@ function update(dt){
       if(Math.random()<chance&&shapes.length<(mode==='teams'?1400:700)){
         const s=newShape(...kind);
         if((s.boss||s.tpist)&&!placeBoss(s))return;   // bosses spawn clear of every border, base and wall (skipped if there is no room)
+        if(!s.boss&&!s.tpist&&!placeShapeFree(s))return;   // every shape spawns in open space, never inside another shape
         if(Math.random()<1/30){s.rainbow=true;s.hp*=2;s.max=s.hp}
+        if(!s.boss&&!s.tpist&&Math.random()<1/75)s.rogue=true;   // Rogue modifier
         shapes.push(s);
       }
     };
@@ -1433,13 +1502,12 @@ function update(dt){
     s.owner=s.owner||{name:'a Square Destroyer'};s.owner.ownerShape=s;
     if(foe&&fd>1){const k=Math.min(1,dt*2.2/Math.pow(sg,.6)*fz),ca=Math.atan2(foe.y-s.y,foe.x-s.x);s.vx=(s.vx||0)+(Math.cos(ca)*bsp-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*bsp-(s.vy||0))*k}   // low steering rate + low friction (below) = it slides through turns instead of snapping
     else{   // nobody in view: drift slowly instead of chasing across the map
-      s.wt=(s.wt||0)-dt;if(s.wt<=0){s.wt=rnd(3,7);s.wa=rnd(0,TAU)}
-      const k=Math.min(1,dt*1.2);s.vx=(s.vx||0)+(Math.cos(s.wa||0)*70/Math.pow(sg,.6)-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(s.wa||0)*70/Math.pow(sg,.6)-(s.vy||0))*k;
+      bossWander(s,dt,sg);
     }
     for(let k=0;k<4;k++){
       const cx=s.x+(k%2?1:-1)*r,cy=s.y+(k<2?-1:1)*r;
       s.tk[k]=Math.max(0,s.tk[k]-dt*7);s.tcd[k]-=dt;
-      if(!foe)continue;
+      if(!foe){idleAim(s,k,dt,tr);continue}
       let df=Math.atan2(foe.y-cy,foe.x-cx)-s.ta[k];df=Math.atan2(Math.sin(df),Math.cos(df));
       s.ta[k]+=clamp(df,-tr*dt,tr*dt);const a=s.ta[k];   // turrets have to turn toward a new target (3.5 rad/s) instead of snapping, and only fire once lined up
       if(s.tcd[k]>0||Math.abs(df)>.2||Math.hypot(foe.x-cx,foe.y-cy)>700)continue;
@@ -1449,7 +1517,7 @@ function update(dt){
     }
   }
   for(const s of shapes)if(s.tpist){   // Triangle Trappist: barrels 0-2 are trappers on its corners, barrel 3 is the wrecker in the middle
-    const sg=shapeGrowth(s),r=srad(s),fov=1000*sg,fz=s.slow>0?1-.6*Math.min(1,s.slow/.5):1,bsp=180/Math.pow(sg,.6)*fz,tr=3/Math.pow(sg,.6)*fz;
+    const sg=shapeGrowth(s),r=srad(s),fov=1000*sg,fz=s.slow>0?1-.6*Math.min(1,s.slow/.5):1,bsp=215/Math.pow(sg,.6)*fz,tr=3/Math.pow(sg,.6)*fz;
     let foe=null,fd=fov;
     for(const t of tanks){
       if(mode==='teams'&&(t.x<TEAM_EDGE||t.x>W-TEAM_EDGE))continue;   // it cannot reach tanks inside a base
@@ -1457,15 +1525,14 @@ function update(dt){
     }
     s.tcd=s.tcd||[.3,.8,1.3,.6];s.tk=s.tk||[0,0,0,0];s.ta=s.ta||[-1.57,-1.57,-1.57,-1.57];
     s.owner=s.owner||{name:'a Triangle Trappist'};s.owner.ownerShape=s;
-    if(foe&&fd>1){const k=Math.min(1,dt*2/Math.pow(sg,.6)*fz),ca=Math.atan2(foe.y-s.y,foe.x-s.x);s.vx=(s.vx||0)+(Math.cos(ca)*bsp-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*bsp-(s.vy||0))*k}
+    if(foe&&fd>1){const k=Math.min(1,dt*2.2/Math.pow(sg,.6)*fz),ca=Math.atan2(foe.y-s.y,foe.x-s.x);s.vx=(s.vx||0)+(Math.cos(ca)*bsp-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*bsp-(s.vy||0))*k}
     else{
-      s.wt=(s.wt||0)-dt;if(s.wt<=0){s.wt=rnd(3,7);s.wa=rnd(0,TAU)}
-      const k=Math.min(1,dt*1.2);s.vx=(s.vx||0)+(Math.cos(s.wa||0)*70/Math.pow(sg,.6)-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(s.wa||0)*70/Math.pow(sg,.6)-(s.vy||0))*k;
+      bossWander(s,dt,sg);
     }
     for(let k=0;k<4;k++){
       const va=k*TAU/3-Math.PI/2,cx=k<3?s.x+Math.cos(va)*r*1.3:s.x,cy=k<3?s.y+Math.sin(va)*r*1.3:s.y;
       s.tk[k]=Math.max(0,s.tk[k]-dt*7);s.tcd[k]-=dt;
-      if(!foe)continue;
+      if(!foe){idleAim(s,k,dt,tr);continue}
       let df=Math.atan2(foe.y-cy,foe.x-cx)-s.ta[k];df=Math.atan2(Math.sin(df),Math.cos(df));
       s.ta[k]+=clamp(df,-tr*dt,tr*dt);const a=s.ta[k];
       if(s.tcd[k]>0||Math.abs(df)>.2||Math.hypot(foe.x-cx,foe.y-cy)>(k<3?520:650))continue;
@@ -1481,6 +1548,17 @@ function update(dt){
       }
     }
   }
+  for(const s of shapes)if(s.rogue){   // Rogue: chases the nearest tank in its field of view; with nobody in view it just sits (no wandering)
+    const sz=srad(s)/R,fov=300+180*sz,turn=3.2/Math.pow(sz,.7),fr=rogueFr(s),top=150/Math.pow(sz,.4);   // bigger = sees farther, but is slower and turns slower; smaller = faster and snappier
+    let foe=null,fd=fov;
+    for(const t of tanks){
+      if(mode==='teams'&&(t.x<TEAM_EDGE||t.x>W-TEAM_EDGE))continue;   // it cannot reach tanks inside a base
+      const d=Math.hypot(t.x-s.x,t.y-s.y);if(d<fd){fd=d;foe=t}
+    }
+    if(!foe||fd<1)continue;
+    const k=Math.min(1,dt*turn),ca=Math.atan2(foe.y-s.y,foe.x-s.x),tg=top*(turn+fr)/turn;   // tg makes up for the friction so it really cruises at `top`
+    s.vx=(s.vx||0)+(Math.cos(ca)*tg-(s.vx||0))*k;s.vy=(s.vy||0)+(Math.sin(ca)*tg-(s.vy||0))*k;
+  }
   for(const s of shapes)if(s.oct){
     let foe=null,fd=700;
     for(const t of tanks){const d=Math.hypot(t.x-s.x,t.y-s.y);if(d<fd){fd=d;foe=t}}
@@ -1493,14 +1571,16 @@ function update(dt){
       bullets.push({sentry:true,octo:true,ownerShape:s,rainbow:!!s.rainbow,p:0,r:7*sg,o:s.owner,x:px,y:py,vx:Math.cos(d)*v,vy:Math.sin(d)*v,dmg:(s.rainbow?12:6)*sg,pen:10*sg,life:2.4,hits:new Set()});
     }
   }
-  // shapes never collide with each other (bosses included): no pushing, no separating
+  // shapes never overlap: every pair of shapes (bosses included) is pushed fully apart, shared by mass
+  separateShapes(3);
   const slow=Math.exp(-3*dt);
   for(const s of shapes)if(s.vx||s.vy){
     const sr=Math.min(srad(s),W/2-2);
     const fz=s.slow>0?1-.6*Math.min(1,s.slow/.5):1;
     s.x=clamp(s.x+s.vx*dt*fz,sr,W-sr);s.y=clamp(s.y+s.vy*dt*fz,sr,W-sr);
-    const sl=(s.boss||s.tpist)?Math.exp(-.8*dt):slow;s.vx*=sl;s.vy*=sl;   // Square Destroyer keeps its momentum (slides)
+    const sl=(s.boss||s.tpist)?Math.exp(-.8*dt):s.rogue?Math.exp(-rogueFr(s)*dt):slow;s.vx*=sl;s.vy*=sl;   // Square Destroyer keeps its momentum (slides)
   }
+  separateShapes(2);
   for(const f of ghosts){f.a-=dt*2;f.x+=(f.vx||0)*dt;f.y+=(f.vy||0)*dt;if(f.vx||f.vy){f.vx*=Math.exp(-6*dt);f.vy*=Math.exp(-6*dt)}}
   ghosts=ghosts.filter(f=>f.a>0);
   if(mode==='teams')for(const b of bullets)if(Math.abs(b.x-TEAM_EDGE)<TEAM_BW+b.r*.5||Math.abs(b.x-(W-TEAM_EDGE))<TEAM_BW+b.r*.5){if(!b.hole&&!b.bsaw)b.pen=0}   // bullets cannot cross the team borders (saws and black holes bounce off them instead, see bounceSaw / bounceHole)
@@ -1765,8 +1845,8 @@ function draw(){
     if(s.boss){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<4;k++){g.save();g.translate(s.x+(k%2?1:-1)*r,s.y+(k<2?-1:1)*r);g.rotate((s.ta||[])[k]||0);const bk=-((s.tk||[])[k]||0)*9;g.fillRect(bk,-10*sg,R*1.8*sg,20*sg);g.strokeRect(bk,-10*sg,R*1.8*sg,20*sg);g.restore()}}
     if(s.tpist){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<3;k++){const va=k*TAU/3-Math.PI/2;g.save();g.translate(s.x+Math.cos(va)*r*1.3,s.y+Math.sin(va)*r*1.3);g.rotate((s.ta||[])[k]||0);g.scale(sg,sg);trapBarrel(g,((s.tk||[])[k]||0)*9,R*1.8,true,.38);g.restore()}}
     if(s.sentry){g.save();g.translate(s.x,s.y);g.rotate(s.a||0);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=3;const bk=-(s.kick||0)*7;g.fillRect(bk,-4,r*1.9,8);g.strokeRect(bk,-4,r*1.9,8);g.restore()}
-    const fl=s.rainbow&&!(s.hit>0)?rainbowFill(s.x,s.y,r):null,ln=s.rainbow?`hsl(${time*80%360},85%,30%)`:null,C=(f,l)=>[s.hit>0?'#fff':fl||f,ln||l];
-    if(s.dodec)halfPoly(s.x,s.y,r,12,s.hit>0);else if(s.tpist)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
+    const fl=s.rainbow&&!(s.hit>0)?(s.rogue?rogueFill(s.x,s.y,r):rainbowFill(s.x,s.y,r)):null,ln=s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,24%)`:`hsl(${time*80%360},85%,30%)`):null,C=(f,l)=>[s.hit>0?'#fff':fl||(s.rogue?'#d90f1e':f),ln||(s.rogue?'#5e0a12':l)];
+    if(s.dodec)halfPoly(s.x,s.y,r,12,s.hit>0,...(s.rogue?[fl||'#d90f1e','#5a0000',ln||'#5e0a12']:[]));else if(s.tpist)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
     if(s.tpist){const sg=shapeGrowth(s),bk=((s.tk||[])[3]||0)*9;g.save();g.translate(s.x,s.y);g.rotate((s.ta||[])[3]||0);g.scale(sg,sg);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;g.lineJoin='round';g.fillRect(-bk,-14,R*1.8*1.7,28);g.strokeRect(-bk,-14,R*1.8*1.7,28);g.beginPath();g.arc(0,0,14,0,TAU);g.fillStyle='#7d8392';g.fill();g.lineWidth=3;g.strokeStyle='#4a4f5b';g.stroke();g.restore()}
     bar(s.x-r-3,s.y+r+4,r*2+6,4,s.hp/((s.max||1)*shapeGrowth(s)),'#5fd07a');
   }
@@ -1784,7 +1864,7 @@ function draw(){
     g.save();
     if(f.sc&&f.sc!==1){g.translate(f.x,f.y);g.scale(f.sc,f.sc);g.translate(-f.x,-f.y)}
     if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle=f.fcicle?fcBarrel(g,0):f.flame?'#d9600f':f.icicle?'#8fe8f7':f.flasher?'#f4f7fb':f.psychic?'#6a48c8':(f.sticky||f.magnet)?'#2b6a30':'#9aa0ad';if(f.blade){bladeBarrel(g,0,r*2.3,36,f.f,f.l,time*12,false)}else if(f.trapper){trapBarrel(g,0,r*1.8,false)}else if(f.drang){rangBarrel(g,0,-11,.6);rangBarrel(g,0,11,.6)}else if(f.wind)windBarrel(g,0);else if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.decim?-24:f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.decim?2.8:f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.decim?48:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
-    if(f.dodec)halfPoly(f.x,f.y,r,12,false);else if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
+    if(f.dodec)halfPoly(f.x,f.y,r,12,false,...(f.rg?[f.f,'#5a0000',f.l]:[]));else if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
     if(f.blade&&f.ang!==undefined){g.save();g.translate(f.x,f.y);g.rotate(f.ang);bladeSaw(g,0,36,f.f,f.l,time*12);g.restore()}
     if(f.saw){
       g.globalAlpha = Math.max(0, f.a);
@@ -2194,7 +2274,7 @@ function collide(){
   }
 }
 const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck blade trapper spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo decim fcicle chosen3 skill brave build rel back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team sticky wind magnet psychic flasher icicle flame blind slow'.split(' ');
-const SHAPE_KEEP='x y hp max total vx vy tpist boss dodec hend dec non sentry sq tri pent hex sept oct rainbow a cd hit'.split(' ');
+const SHAPE_KEEP='x y hp max total vx vy tpist boss dodec hend dec non sentry sq tri pent hex sept oct rainbow rogue a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
 function put(m,w){mode=m;({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount}=w);useWalls()}
@@ -2325,7 +2405,7 @@ function loadWorld(){
         tpist:!!sd.tpist, boss:!!sd.boss, dodec:!!sd.dodec, hend:!!sd.hend, dec:!!sd.dec, non:!!sd.non, sentry:!!sd.sentry,
         sq:!!sd.sq, tri:!!sd.tri, pent:!!sd.pent, hex:!!sd.hex,
         sept:!!sd.sept, oct:!!sd.oct,
-        rainbow:!!sd.rainbow,
+        rainbow:!!sd.rainbow, rogue:!!sd.rogue&&!sd.boss&&!sd.tpist,
         x:sd.x, y:sd.y,
         hp:sd.hp, max:sd.max,
         total:sd.total||0,
@@ -2398,4 +2478,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden||!$('evo3').hidden)spin(now);requestAnimationFrame(loop);
 });
-               </script>
+</script>
