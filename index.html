@@ -687,8 +687,9 @@ function hurtShape(i,dmg,by){
   ghosts.push({x:s.x,y:s.y,r:srad(s),sq:s.sq,tri:s.tri,pent:s.pent,hex:s.hex,sept:s.sept,oct:s.oct,non:s.non,dec:s.dec,hend:s.hend,dodec:s.dodec,vx:s.vx,vy:s.vy,f:s.rainbow?`hsl(${time*80%360},85%,58%)`:s.hend?'#c79a00':s.dec?'#8be32a':s.non?'#800000':s.oct?'#c2185b':s.sept?'#34b45e':s.hex?'#1aa6bd':s.pent?'#9b5de5':s.tri?'#ef4b4b':s.sq?'#ffd93b':'#fff',l:s.rainbow?`hsl(${time*80%360},85%,30%)`:s.hend?'#7d5f00':s.dec?'#4f8a0f':s.non?'#4a0000':s.oct?'#880e4f':s.sept?'#1b7a3c':s.hex?'#0a5c6b':s.pent?'#52248f':s.tri?'#8f1f1f':s.sq?'#a88a0c':'#808694',a:1});
   releaseGoo(s);
   shapes.splice(i,1);
-  if(tanks.includes(by))gain(by,(s.boss?3000:s.dodec?4000:s.sentry?100:s.hend?2500:s.dec?2000:s.non?1250:s.oct?1000:s.sept?350:s.hex?315:s.pent?60:s.tri?35:s.sq?25:5)*(s.rainbow?2:1)*shapeGrowth(s));
+  if(tanks.includes(by))gain(by,shapeScore(s));
 }
+const shapeScore=s=>(s.boss?3000:s.dodec?4000:s.sentry?100:s.hend?2500:s.dec?2000:s.non?1250:s.oct?1000:s.sept?350:s.hex?315:s.pent?60:s.tri?35:s.sq?25:5)*(s.rainbow?2:1)*shapeGrowth(s);   // the XP a shape gives when killed
 function gain(t,v){
   v = Math.round(v);
   t.xp+=v;t.total+=v;
@@ -1821,7 +1822,7 @@ function draw(){
   g.restore();
   if(!me)return;
   if(!hideUI)text(`${mode[0].toUpperCase()+mode.slice(1)} · ${tanks.length} players · ${Math.round(playerPings[mode])}ms${mode==='teams'&&me&&me.team?(me.team==='P'?' · Purple team':' · Orange team'):''}`,w/2,48,13);
-  [...tanks].sort((a,b)=>b.total-a.total).slice(0,w<600?3:8).forEach((t,i)=>text(`${i+1}. ${t.name}  Lv ${t.lvl}  ${Math.floor(t.total)}`,w-10,24+i*20,13,'right'));
+  [...tanks.map(t=>({n:t.name,lvl:t.lvl,sc:t.total})),...shapes.map(sh=>({n:shapeName(sh),sc:shapeScore(sh)}))].sort((a,b)=>b.sc-a.sc).slice(0,w<600?3:8).forEach((e,i)=>text(`${i+1}. ${e.n}  ${e.lvl!==undefined?'Lv '+e.lvl+'  ':''}${Math.floor(e.sc)}`,w-10,24+i*20,13,'right'));   // shapes are listed too, with the XP they are worth (no level)
   {
     const ur=$('ups').hidden?null:$('ups').getBoundingClientRect();
     const low=mobile&&h<500,maxN=low?3:7;
@@ -2388,4 +2389,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden||!$('evo3').hidden)spin(now);requestAnimationFrame(loop);
 });
-                                             </script>
+</script>
