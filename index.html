@@ -628,9 +628,10 @@ function triangle(x,y,r,fill,line,n=3){
 function releaseGoo(o){
   if(!o.ticks)return;
   for(const q of o.ticks){
-    if(!q.st||q.n<=0||q.vx===undefined)continue;
+    if(!q.st||q.n<=0)continue;
     q.n=0;
-    const rem=q.lf-(time-q.t0);if(rem<=.05)continue;
+    const rem=q.lf-(time-q.t0);
+    if(q.vx===undefined||rem<=.05){ghosts.push({sk:0,sa:Math.atan2(q.vy||0,q.vx||1),x:o.x+q.ox,y:o.y+q.oy,vx:0,vy:0,r:q.br||q.r,f:q.w?'#f7f9fc':q.m?'#a6adb8':'#1f6b2a',l:q.w?'#aab4c3':q.m?'#5a616d':'#0c3a14',a:1});continue}
     bullets.push({p:q.bp,r:q.br,o:q.by,x:o.x+q.ox,y:o.y+q.oy,vx:q.vx,vy:q.vy,dmg:q.bd,pen:q.pn,life:rem,sticky:true,metal:q.m,wind:q.w,gsc:q.g,hits:new Set()});
   }
 }
@@ -1306,6 +1307,7 @@ function update(dt){
     }
   }
   for(const b of bullets){
+    if(b.life<.35)b.fd=true;   // already fading, so it needs no extra fade ghost when it is removed
     if(b.hole){
       b.age+=dt;const hf=Math.max(0,1-b.age/2);b.vx=b.v0x*hf*hf;b.vy=b.v0y*hf*hf;
       if(b.magnet){   // sticky: a magnet that touches an enemy tank sticks to it and rides along, pulling
@@ -1402,7 +1404,7 @@ function update(dt){
     const a=bullets[i];
     for(let j=i+1;j<bullets.length&&a.pen>0&&a.life>0;j++){
       const b=bullets[j];
-      if(a.o===b.o||b.pen<=0||b.life<=0||(a.hole&&b.hole)||a.gone||b.gone)continue;
+      if(a.o===b.o||b.pen<=0||b.life<=0||(a.hole&&b.hole)||a.gone||b.gone||(a.sentry&&b.sentry))continue;   // bullets shot by shapes pass through each other
       if(mode==='teams'&&a.o&&b.o&&a.o.team&&a.o.team===b.o.team)continue;   // teammates' bullets pass through each other
       const x=a.x-b.x,y=a.y-b.y,vx=(a.vx-b.vx)*dt,vy=(a.vy-b.vy)*dt,k=clamp((x*vx+y*vy)/(vx*vx+vy*vy||1),0,1);
       if(Math.hypot(x-vx*k,y-vy*k)>a.r+b.r+((a.wind||b.wind)?10:0))continue;
@@ -1447,7 +1449,7 @@ function update(dt){
     for(const q of sh.ticks)if(q.n>0&&time>=q.next){q.next=time+(q.iv||.14);q.n--;hurtShape(i,q.dmg,q.by);if(sh.hp<=0)break}
     sh.ticks=sh.ticks.filter(q=>q.n>0);
   }
-  for(const b of bullets)if(b.pen<=0)ghosts.push({sk:b.trap?6:b.bsaw?5:b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,sa:b.trap?b.dir:b.bsaw?b.rot0+time*12:b.giant?b.rot0+time*5:Math.atan2(b.vy,b.vx),x:b.x,y:b.y,vx:b.vx*.35,vy:b.vy*.35,r:b.r,f:b.rainbow?`hsl(${time*80%360},85%,58%)`:b.tp?'#ef4b4b':b.octo?'#c2185b':b.fire&&b.ice?'FC':b.fire?'#d9600f':b.ice?'#8fe8f7':b.psy?'#a14be0':b.wind||b.fb?'#f7f9fc':b.metal?'#a6adb8':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',l:b.rainbow?`hsl(${time*80%360},85%,30%)`:b.tp?'#8f1f1f':b.octo?'#880e4f':b.fire&&b.ice?'FC':b.fire?'#8f3a05':b.ice?'#2a9bb5':b.psy?'#6a2fa8':b.wind||b.fb?'#aab4c3':b.metal?'#5a616d':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',a:1});
+  for(const b of bullets)if(b.pen<=0||(b.life<=0&&!b.fd&&!b.hole))ghosts.push({sk:b.trap?6:b.bsaw?5:b.rang?4:b.giant?3:b.boom?1:b.spk?2:0,sa:b.trap?b.dir:b.bsaw?b.rot0+time*12:b.giant?b.rot0+time*5:Math.atan2(b.vy,b.vx),x:b.x,y:b.y,vx:b.vx*.35,vy:b.vy*.35,r:b.r,f:b.rainbow?`hsl(${time*80%360},85%,58%)`:b.tp?'#ef4b4b':b.octo?'#c2185b':b.fire&&b.ice?'FC':b.fire?'#d9600f':b.ice?'#8fe8f7':b.psy?'#a14be0':b.wind||b.fb?'#f7f9fc':b.metal?'#a6adb8':b.sticky?'#1f6b2a':b.sentry?'#ffd93b':purpleSide(b.o)?'#8b6ae8':'#ee8a3c',l:b.rainbow?`hsl(${time*80%360},85%,30%)`:b.tp?'#8f1f1f':b.octo?'#880e4f':b.fire&&b.ice?'FC':b.fire?'#8f3a05':b.ice?'#2a9bb5':b.psy?'#6a2fa8':b.wind||b.fb?'#aab4c3':b.metal?'#5a616d':b.sticky?'#0c3a14':b.sentry?'#a88a0c':purpleSide(b.o)?'#4d369a':'#a8561b',a:1});
   bullets=bullets.filter(b=>b.life>0&&b.pen>0);
   bullets.push(...spikes);
   if(time>nextShape){
@@ -1473,7 +1475,7 @@ function update(dt){
       const quitters=bots.filter(t=>t.lvl<15&&!t.ally);
       if(!quitters.length)return;
       const t=pick(quitters);
-      tanks.splice(tanks.indexOf(t),1);fadeTank(t);t.hp=0;remember(t.name,t.rel);say(t.name+' left');
+      releaseGoo(t);tanks.splice(tanks.indexOf(t),1);fadeTank(t);t.hp=0;remember(t.name,t.rel);say(t.name+' left');
     }
   }
   for(const s of shapes)s.hit=(s.hit||0)-dt;
@@ -2055,7 +2057,7 @@ let leaveAt=0;
 $('leaveBtn').onclick=()=>{
   if(!me||!tanks.includes(me))return;
   if(time>leaveAt){leaveAt=time+3;$('leaveBtn').textContent='Tap again to leave';setTimeout(()=>{$('leaveBtn').textContent='🚪 Leave'},3000);return}
-  const v=me;tanks.splice(tanks.indexOf(v),1);fadeTank(v);
+  const v=me;releaseGoo(v);tanks.splice(tanks.indexOf(v),1);fadeTank(v);
   say(v.name+' left');
   $('msg').textContent=`You left the game. You reached level ${v.lvl}.`;
   $('play').textContent='Play again';$('menu').hidden=false;$('ups').hidden=true;$('evo').hidden=true;$('evo2').hidden=true;$('evo3').hidden=true;$('setBtn').hidden=true;$('leaveBtn').hidden=true;$('hideBtn').hidden=true;hideUI=false;document.body.classList.remove('nohud');$('settings').hidden=true;$('chatUI').hidden=true;$('chatRow').hidden=true;$('pickRow').hidden=true;$('chBtn').hidden=true;$('chances').hidden=true;
@@ -2291,7 +2293,7 @@ function stepOthers(dt){
 }
 const paint=()=>{for(const[id,m]of MODE_BTNS)$(id).style.opacity=mode===m?1:.45};
 // ---- full save: bullets (all kinds), black holes + who they are pulling, poison ticks, owners, timers, the player ----
-const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind magnet team metal psy fb bp bps gone bsaw bnc trap tp'.split(' ');
+const BUL_KEEP='p r x y vx vy v0x v0y dmg pen life age pf pr big hole giant boom spk rang back sentry octo rainbow dir ss sv sd rot0 gsc blocked sticky wind magnet team metal psy fb bp bps gone bsaw bnc trap tp fd'.split(' ');
 function refOf(o,sIdx,tset){
   if(!o)return null;
   if(o.id!==undefined&&tset.has(o))return{t:o.id};
@@ -2479,4 +2481,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden||!$('evo3').hidden)spin(now);requestAnimationFrame(loop);
 });
-     </script>
+</script>
