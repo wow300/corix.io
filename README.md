@@ -1,1 +1,1 @@
-New Update! Shapes can now appear in leaderboard. V6.1
+New Update! A new boss has arrived... V6.2
