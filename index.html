@@ -61,7 +61,7 @@ body.nohud #hideBtn{display:none!important}
 <small>WASD to move, mouse to aim, click to shoot, E for auto fire, 1–8 to upgrade, Z/X/C/V for quick chat. On touch, drag left side to move and right side to shoot.</small>
 </div></div>
 <button id="chBtn" hidden style="position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 10px;font-size:12px;z-index:2">Shape spawn chances</button>
-<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>⯃ Dodecagon: 1 in 175 (about 0.6%)<br>Size 6, health 5000, 4000 XP. Does not shoot. Half white, half black.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank. Has 4 basic turrets on its corners (same barrel size as a Basic tank) that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>▲ Triangle Trappist (boss): 1 in 250 (0.4%)<br>Size 1.8, health 3250, 4250 XP. Chases the nearest tank. Has 3 trapper barrels on its corners that lay red star-shaped traps and 1 wrecker barrel in the middle that shoots big red bullets (18 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon, Rainbow Square Destroyer or Rainbow Triangle Trappist shoots rainbow bullets for 2× damage.</p><p>🔴 Rogue: 1 in 75 (about 1.3%)<br>Given to a shape when it spawns (not to bosses). Red with a dark red outline, or a rainbow of reds, oranges and pinks if it is also Rainbow. A Rogue chases nearby tanks and does not wander when it has no target. Bigger shapes see farther but move and turn slower; smaller ones are faster. Its body damage is the same as a normal shape of its size.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
+<div id="chances" hidden style="position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(260px,80vw);background:var(--card);padding:14px;border-radius:10px;font-size:14px;z-index:2;max-height:60vh;overflow-y:auto;touch-action:pan-y"><b>Every 1–3 seconds</b><p>○ Circle: 1 in 2 (50%)<br>Size 0.2, health 0.00001, 5 XP</p><p>□ Square: 1 in 4 (25%)<br>Size 0.5, health 30, 25 XP</p><p>△ Triangle: 1 in 6 (about 17%)<br>Size 0.3, health 40, 35 XP</p><p>⬠ Pentagon: 1 in 8 (12.5%)<br>Size 0.8, health 60, 60 XP</p><p>▣ Square Sentry: 1 in 12 (about 8%)<br>Size 0.5, health 30, 100 XP. Shoots tanks for 11.5 damage.</p><p>⬢ Hexagon: 1 in 20 (5%)<br>Size 1.5, health 150, 315 XP</p><p>⯃ Septagon: 1 in 25 (4%)<br>Size 1.8, health 200, 350 XP</p><p>⯃ Octagon: 1 in 40 (2.5%)<br>Size 2.5, health 400, 1000 XP. Shoots 8 dark pink bullets at the nearest tank. Its bullets ignore shapes.</p><p>Nonagon: 1 in 45 (about 2.2%)<br>Size 3, health 500, 1250 XP. Does not shoot.</p><p>Decagon: 1 in 60 (about 1.7%)<br>Size 4, health 1000, 2000 XP. Does not shoot.</p><p>⬡ Hendecagon: 1 in 75 (about 1.3%)<br>Size 5, health 1500, 2500 XP. Does not shoot. The biggest shape, so it is the hardest to push around.</p><p>⯃ Dodecagon: 1 in 175 (about 0.6%)<br>Size 6, health 5000, 4000 XP. Does not shoot. Half white, half black.</p><p>⯃ Triskaidecagon: 1 in 300 (about 0.3%)<br>Size 8, health 9500, 7500 XP. Does not shoot. Very dark red with 13 darker red lines from the middle to its 13 points.</p><p>▣ Square Destroyer (boss): 1 in 100 (1%)<br>Size 2, health 3000, 3000 XP. Chases the nearest tank. Has 4 basic turrets on its corners (same barrel size as a Basic tank) that shoot yellow basic bullets (12 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>▲ Triangle Trappist (boss): 1 in 250 (0.4%)<br>Size 1.8, health 3250, 4250 XP. Chases the nearest tank. Has 3 trapper barrels on its corners that lay red star-shaped traps and 1 wrecker barrel in the middle that shoots big red bullets (18 damage). It and its bullets ignore other shapes. Can be Rainbow.</p><p>Each shape rolls separately, so more than one can appear.</p><b>Modifiers</b><p>🌈 Rainbow: 1 in 30 (about 3%)<br>Given to a shape when it spawns. Rainbow colors, 2× health, 2× XP. A Rainbow Octagon, Rainbow Square Destroyer or Rainbow Triangle Trappist shoots rainbow bullets for 2× damage.</p><p>🔴 Rogue: 1 in 75 (about 1.3%)<br>Given to a shape when it spawns (not to bosses). Red with a dark red outline, or a rainbow of reds, oranges and pinks if it is also Rainbow. A Rogue chases nearby tanks and does not wander when it has no target. Bigger shapes see farther but move and turn slower; smaller ones are faster. Its body damage is the same as a normal shape of its size.</p><small>The Basic tank is size 1. The map starts with no shapes.</small></div>
 <div id="pop" hidden style="position:fixed;inset:0;z-index:3;background:#000a;display:flex;overflow-y:auto"><div style="background:var(--card);border-radius:14px;padding:14px;width:min(440px,92vw);box-sizing:border-box;text-align:center;margin:auto"><b>Tanks</b><div id="strip" style="display:flex;gap:10px;overflow-x:auto;touch-action:pan-x;margin:10px 0"></div><button id="closePop">Close</button></div></div>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
@@ -194,8 +194,8 @@ const SHAPEMSG=[
   {id:'mine',ui:'That (shape) is mine!',f:n=>`That ${n} is mine!`},
   {id:'stole',ui:'Who took my (shape)?!',f:n=>`Who took my ${n}?!`}
 ];
-const SHAPE_NAMES=['Circle','Square','Triangle','Pentagon','Hexagon','Septagon','Octagon','Nonagon','Decagon','Hendecagon','Square Sentry','Square Destroyer'].flatMap(n=>[n,'Rainbow '+n]);
-const shapeName=s=>(s.rainbow?'Rainbow ':'')+(s.rogue?'Rogue ':'')+(s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle');
+const SHAPE_NAMES=['Circle','Square','Triangle','Pentagon','Hexagon','Septagon','Octagon','Nonagon','Decagon','Hendecagon','Triskaidecagon','Square Sentry','Square Destroyer'].flatMap(n=>[n,'Rainbow '+n]);
+const shapeName=s=>(s.rainbow?'Rainbow ':'')+(s.rogue?'Rogue ':'')+(s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.trisk?'Triskaidecagon':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle');
 function parseNamed(s){for(const tpl of NAMED)for(const x of tanks)if(tpl.f(x.name)===s)return{tpl,who:x};return null}
 function parseShape(s){for(const tpl of SHAPEMSG)for(const n of SHAPE_NAMES)if(tpl.f(n)===s)return{tpl,name:n};return null}
 function bestShape(t,range=900){let b=null,bh=0;for(const sh of shapes){if(Math.hypot(sh.x-t.x,sh.y-t.y)>range)continue;const h=sh.max||sh.hp;if(h>bh){b=sh;bh=h}}return b}
@@ -600,11 +600,12 @@ function makeTank(name,bot){
   }
   tanks.push(t);return t;
 }
-const newShape=(sq,tri,pent,sentry,hex,sept,oct,non,dec,hend,boss,dodec,tpist)=>{
-  const s={tpist:!!tpist,boss:!!boss,dodec:!!dodec,hend:!!hend,dec:!!dec,non:!!non,sentry:!!sentry,x:rnd(20,W-20),y:rnd(20,W-20),sq:!!sq,tri:!!tri,pent:!!pent,hex:!!hex,sept:!!sept,oct:!!oct,hp:tpist?3250:boss?3000:dodec?5000:hend?1500:dec?1000:non?500:oct?400:sept?200:hex?150:pent?60:tri?40:sq?30:.00001,total:0,dmg:{}};
+const newShape=(sq,tri,pent,sentry,hex,sept,oct,non,dec,hend,boss,dodec,tpist,trisk)=>{
+  const s={trisk:!!trisk,tpist:!!tpist,boss:!!boss,dodec:!!dodec,hend:!!hend,dec:!!dec,non:!!non,sentry:!!sentry,x:rnd(20,W-20),y:rnd(20,W-20),sq:!!sq,tri:!!tri,pent:!!pent,hex:!!hex,sept:!!sept,oct:!!oct,hp:trisk?9500:tpist?3250:boss?3000:dodec?5000:hend?1500:dec?1000:non?500:oct?400:sept?200:hex?150:pent?60:tri?40:sq?30:.00001,total:0,dmg:{}};
   s.max=s.hp;
   return s;
 };
+const triskDraw=(x,y,r,fill,line,spoke)=>{triangle(x,y,r,fill,line,13);const m=r*1.1;g.save();g.strokeStyle=spoke;g.lineWidth=3;g.lineCap='round';g.beginPath();for(let i=0;i<13;i++){const a=i*TAU/13-Math.PI/2;g.moveTo(x,y);g.lineTo(x+Math.cos(a)*m,y+Math.sin(a)*m)}g.stroke();g.restore()};
 function halfPoly(x,y,r,n,hit,c1='#fff',c2='#16181d',ln='#808694'){   // Dodecagon: left half white, right half black (Rogue: red and maroon)
   const m=r*1.1;
   g.beginPath();
@@ -721,7 +722,7 @@ function placeBoss(s){
   }
   return false;
 }
-const rad=s=>R*(s.tpist?1.8:s.boss?2:s.dodec?6:s.hend?5:s.dec?4:s.non?3:s.oct?2.5:s.sept?1.8:s.hex?1.5:s.pent?.8:s.tri?.3:s.sq?.5:.2);
+const rad=s=>R*(s.trisk?8:s.tpist?1.8:s.boss?2:s.dodec?6:s.hend?5:s.dec?4:s.non?3:s.oct?2.5:s.sept?1.8:s.hex?1.5:s.pent?.8:s.tri?.3:s.sq?.5:.2);
 const srad=s=>rad(s)*shapeGrowth(s);
 // Rogue modifier: low friction so every Rogue slides through its turns; big ones are heavy (slow steering), small ones snappy
 const rogueFr=s=>clamp(.6+.1*srad(s)/R,.6,1.3);
@@ -750,12 +751,12 @@ function hurtShape(i,dmg,by){
     }
   }
   for(const t of tanks)if(t.sawHitMap)t.sawHitMap.delete(s);
-  ghosts.push({x:s.x,y:s.y,r:srad(s),sq:s.sq,tri:s.tri||s.tpist,rg:!!s.rogue,pent:s.pent,hex:s.hex,sept:s.sept,oct:s.oct,non:s.non,dec:s.dec,hend:s.hend,dodec:s.dodec,vx:s.vx,vy:s.vy,f:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,52%)`:`hsl(${time*80%360},85%,58%)`):s.rogue?'#d90f1e':s.hend?'#c79a00':s.dec?'#8be32a':s.non?'#800000':s.oct?'#c2185b':s.sept?'#34b45e':s.hex?'#1aa6bd':s.pent?'#9b5de5':(s.tri||s.tpist)?'#ef4b4b':s.sq?'#ffd93b':'#fff',l:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,24%)`:`hsl(${time*80%360},85%,30%)`):s.rogue?'#5e0a12':s.hend?'#7d5f00':s.dec?'#4f8a0f':s.non?'#4a0000':s.oct?'#880e4f':s.sept?'#1b7a3c':s.hex?'#0a5c6b':s.pent?'#52248f':(s.tri||s.tpist)?'#8f1f1f':s.sq?'#a88a0c':'#808694',a:1});
+  ghosts.push({x:s.x,y:s.y,r:srad(s),sq:s.sq,tri:s.tri||s.tpist,rg:!!s.rogue,pent:s.pent,hex:s.hex,sept:s.sept,oct:s.oct,non:s.non,dec:s.dec,hend:s.hend,dodec:s.dodec,trisk:s.trisk,vx:s.vx,vy:s.vy,f:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,52%)`:`hsl(${time*80%360},85%,58%)`):s.rogue?'#d90f1e':s.trisk?'#4d0000':s.hend?'#c79a00':s.dec?'#8be32a':s.non?'#800000':s.oct?'#c2185b':s.sept?'#34b45e':s.hex?'#1aa6bd':s.pent?'#9b5de5':(s.tri||s.tpist)?'#ef4b4b':s.sq?'#ffd93b':'#fff',l:s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,24%)`:`hsl(${time*80%360},85%,30%)`):s.rogue?'#5e0a12':s.trisk?'#1f0000':s.hend?'#7d5f00':s.dec?'#4f8a0f':s.non?'#4a0000':s.oct?'#880e4f':s.sept?'#1b7a3c':s.hex?'#0a5c6b':s.pent?'#52248f':(s.tri||s.tpist)?'#8f1f1f':s.sq?'#a88a0c':'#808694',a:1});
   releaseGoo(s);
   shapes.splice(i,1);
   if(tanks.includes(by))gain(by,shapeScore(s));
 }
-const shapeScore=s=>(s.tpist?4250:s.boss?3000:s.dodec?4000:s.sentry?100:s.hend?2500:s.dec?2000:s.non?1250:s.oct?1000:s.sept?350:s.hex?315:s.pent?60:s.tri?35:s.sq?25:5)*(s.rainbow?2:1)*shapeGrowth(s);   // the XP a shape gives when killed
+const shapeScore=s=>(s.tpist?4250:s.boss?3000:s.trisk?7500:s.dodec?4000:s.sentry?100:s.hend?2500:s.dec?2000:s.non?1250:s.oct?1000:s.sept?350:s.hex?315:s.pent?60:s.tri?35:s.sq?25:5)*(s.rainbow?2:1)*shapeGrowth(s);   // the XP a shape gives when killed
 function gain(t,v){
   v = Math.round(v);
   t.xp+=v;t.total+=v;
@@ -986,7 +987,7 @@ function think(t,dt){
     const weak=t.hp<maxHp(t)*(.6-t.brave*.35+(t.tricks.retreat||0)*.2)||time<t.scared;
     const scary=foe&&foe.lvl>t.lvl+4+t.brave*8-(t.tricks.respect||0)*6;
     let food=null,bestSc=0;
-    const shapeVal=q=>q.dodec?4000:q.dec?2000:q.non?1250:q.oct?1000:q.sept?350:q.hex?315:q.sentry?100:q.pent?60:q.tri?35:q.sq?25:5;
+    const shapeVal=q=>q.trisk?7500:q.dodec?4000:q.dec?2000:q.non?1250:q.oct?1000:q.sept?350:q.hex?315:q.sentry?100:q.pent?60:q.tri?35:q.sq?25:5;
     for(const s of shapes){const d=Math.hypot(s.x-t.x,s.y-t.y);if(s.oct&&(t.tricks.shapeSafe||0)>.25&&d<560)continue;if(!inView(t,s.x,s.y)||behindEnemyBorder(t,s.x))continue;const sc=Math.sqrt(shapeVal(s))/(d+120);if(sc>bestSc){bestSc=sc;food=s}}   // learned: octagons shoot; likes valuable shapes
     if(t.lure&&time<t.lure.until){let lf=null,ld=300;for(const s of shapes){if(behindEnemyBorder(t,s.x))continue;const d=Math.hypot(s.x-t.lure.x,s.y-t.lure.y);if(d<ld){lf=s;ld=d}}if(lf)food=lf}
     const fight=foe&&!t.peaceful&&(foe===hunt||fd<180+t.brave*180||!food||(teams&&fd<900));
@@ -1285,7 +1286,7 @@ function update(dt){
       t.hit=.1;if(s.rogue){if((t.rogT||0)>time)continue;t.rogT=time+.3}   // a Rogue keeps pushing into you, so it hurts at most every 0.3s
       t.hp-=bodyDmg(t)*.4+shapeBody(s);
       if(t.hp<=0){
-        const nm = s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle';
+        const nm = s.tpist?'Triangle Trappist':s.boss?'Square Destroyer':s.trisk?'Triskaidecagon':s.dodec?'Dodecagon':s.hend?'Hendecagon':s.dec?'Decagon':s.non?'Nonagon':s.oct?'Octagon':s.sept?'Septagon':s.hex?'Hexagon':s.pent?'Pentagon':s.tri?'Triangle':s.sentry?'Square Sentry':s.sq?'Square':'Circle';
         kill(t, s.rogue?`Crushed by a ${s.rainbow?'Rainbow ':''}Rogue ${nm}`:`Crushed by your own ramming of a ${s.rainbow?'Rainbow ':''}${nm}`);
         break;
       }
@@ -1461,7 +1462,7 @@ function update(dt){
         shapes.push(s);
       }
     };
-    add(1/2);add(1/4,true);add(1/6,false,true);add(1/8,false,false,true);add(1/12,true,false,false,true);add(1/20,false,false,false,false,true);add(1/25,false,false,false,false,false,true);add(1/40,false,false,false,false,false,false,true);add(1/45,false,false,false,false,false,false,false,true);add(1/60,false,false,false,false,false,false,false,false,true);add(1/75,false,false,false,false,false,false,false,false,false,true);add(1/100,true,false,false,false,false,false,false,false,false,false,true);add(1/175,false,false,false,false,false,false,false,false,false,false,false,true);add(1/250,false,false,false,false,false,false,false,false,false,false,false,false,true);
+    add(1/2);add(1/4,true);add(1/6,false,true);add(1/8,false,false,true);add(1/12,true,false,false,true);add(1/20,false,false,false,false,true);add(1/25,false,false,false,false,false,true);add(1/40,false,false,false,false,false,false,true);add(1/45,false,false,false,false,false,false,false,true);add(1/60,false,false,false,false,false,false,false,false,true);add(1/75,false,false,false,false,false,false,false,false,false,true);add(1/100,true,false,false,false,false,false,false,false,false,false,true);add(1/175,false,false,false,false,false,false,false,false,false,false,false,true);add(1/250,false,false,false,false,false,false,false,false,false,false,false,false,true);add(1/300,false,false,false,false,false,false,false,false,false,false,false,false,false,true);
   }
   respawns=respawns.filter(r=>{if(r>time)return true;join(true);return false});
   const bots=tanks.filter(t=>t.bot);
@@ -1846,7 +1847,7 @@ function draw(){
     if(s.tpist){g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;const sg=shapeGrowth(s);for(let k=0;k<3;k++){const va=k*TAU/3-Math.PI/2;g.save();g.translate(s.x+Math.cos(va)*r*1.3,s.y+Math.sin(va)*r*1.3);g.rotate((s.ta||[])[k]||0);g.scale(sg,sg);trapBarrel(g,((s.tk||[])[k]||0)*9,R*1.8,true,.38);g.restore()}}
     if(s.sentry){g.save();g.translate(s.x,s.y);g.rotate(s.a||0);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=3;const bk=-(s.kick||0)*7;g.fillRect(bk,-4,r*1.9,8);g.strokeRect(bk,-4,r*1.9,8);g.restore()}
     const fl=s.rainbow&&!(s.hit>0)?(s.rogue?rogueFill(s.x,s.y,r):rainbowFill(s.x,s.y,r)):null,ln=s.rainbow?(s.rogue?`hsl(${rogueHue()},85%,24%)`:`hsl(${time*80%360},85%,30%)`):null,C=(f,l)=>[s.hit>0?'#fff':fl||(s.rogue?'#d90f1e':f),ln||(s.rogue?'#5e0a12':l)];
-    if(s.dodec)halfPoly(s.x,s.y,r,12,s.hit>0,...(s.rogue?[fl||'#d90f1e','#5a0000',ln||'#5e0a12']:[]));else if(s.tpist)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
+    if(s.trisk)triskDraw(s.x,s.y,r,...C('#4d0000','#1f0000'),s.hit>0?'#ffb0b0':(ln||(s.rogue?'#2a0000':'#1f0000')));else if(s.dodec)halfPoly(s.x,s.y,r,12,s.hit>0,...(s.rogue?[fl||'#d90f1e','#5a0000',ln||'#5e0a12']:[]));else if(s.tpist)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.hend)triangle(s.x,s.y,r,...C('#c79a00','#7d5f00'),11);else if(s.dec)triangle(s.x,s.y,r,...C('#8be32a','#4f8a0f'),10);else if(s.non)triangle(s.x,s.y,r,...C('#800000','#4a0000'),9);else if(s.oct)triangle(s.x,s.y,r,...C('#c2185b','#880e4f'),8);else if(s.sept)triangle(s.x,s.y,r,...C('#34b45e','#1b7a3c'),7);else if(s.hex)triangle(s.x,s.y,r,...C('#1aa6bd','#0a5c6b'),6);else if(s.pent)triangle(s.x,s.y,r,...C('#9b5de5','#52248f'),5);else if(s.tri)triangle(s.x,s.y,r,...C('#ef4b4b','#8f1f1f'));else if(s.sq)square(s.x,s.y,r,...C('#ffd93b','#a88a0c'));else circle(s.x,s.y,r,...C('#fff','#808694'),2);
     if(s.tpist){const sg=shapeGrowth(s),bk=((s.tk||[])[3]||0)*9;g.save();g.translate(s.x,s.y);g.rotate((s.ta||[])[3]||0);g.scale(sg,sg);g.fillStyle='#9aa0ad';g.strokeStyle='#666c7a';g.lineWidth=4;g.lineJoin='round';g.fillRect(-bk,-14,R*1.8*1.7,28);g.strokeRect(-bk,-14,R*1.8*1.7,28);g.beginPath();g.arc(0,0,14,0,TAU);g.fillStyle='#7d8392';g.fill();g.lineWidth=3;g.strokeStyle='#4a4f5b';g.stroke();g.restore()}
     bar(s.x-r-3,s.y+r+4,r*2+6,4,s.hp/((s.max||1)*shapeGrowth(s)),'#5fd07a');
   }
@@ -1864,7 +1865,7 @@ function draw(){
     g.save();
     if(f.sc&&f.sc!==1){g.translate(f.x,f.y);g.scale(f.sc,f.sc);g.translate(-f.x,-f.y)}
     if(f.ang!==undefined && !f.saw){g.save();g.translate(f.x,f.y);g.rotate(f.ang);g.fillStyle=f.fcicle?fcBarrel(g,0):f.flame?'#d9600f':f.icicle?'#8fe8f7':f.flasher?'#f4f7fb':f.psychic?'#6a48c8':(f.sticky||f.magnet)?'#2b6a30':'#9aa0ad';if(f.blade){bladeBarrel(g,0,r*2.3,36,f.f,f.l,time*12,false)}else if(f.trapper){trapBarrel(g,0,r*1.8,false)}else if(f.drang){rangBarrel(g,0,-11,.6);rangBarrel(g,0,11,.6)}else if(f.wind)windBarrel(g,0);else if(f.rang)rangBarrel(g,0);else if(f.storm)stormBarrel(g,0,r*2.16);else if(f.spike)spikeBarrel(g,0,r*1.8);else if(f.ultra)g.fillRect(0,-14,r*2.2,28);else if(f.dtract){for(const y of[-22,2])g.fillRect(0,y,r*2,20)}else if(f.attract)g.fillRect(0,-12,r*2,24);else for(const y of f.treble?[-21,-6.5,8]:f.twin||f.dback?[-20,2]:[f.decim?-24:f.demo?-19:f.wreck?-15:-10])g.fillRect(0,y,r*(f.decim?2.8:f.demo?2.4:f.wreck?2.1:1.8),f.treble?13:f.decim?48:f.demo?38:f.wreck?30:f.twin||f.dback?18:20);if(f.back){g.rotate(Math.PI);for(const y of f.dback||f.dasher?[-20,2]:[-10])g.fillRect(0,y,r*1.8,f.dback||f.dasher?18:20)}g.restore()}
-    if(f.dodec)halfPoly(f.x,f.y,r,12,false,...(f.rg?[f.f,'#5a0000',f.l]:[]));else if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
+    if(f.trisk)triskDraw(f.x,f.y,r,f.f,f.l,f.l);else if(f.dodec)halfPoly(f.x,f.y,r,12,false,...(f.rg?[f.f,'#5a0000',f.l]:[]));else if(f.hend)triangle(f.x,f.y,r,f.f,f.l,11);else if(f.dec)triangle(f.x,f.y,r,f.f,f.l,10);else if(f.non)triangle(f.x,f.y,r,f.f,f.l,9);else if(f.oct)triangle(f.x,f.y,r,f.f,f.l,8);else if(f.sept)triangle(f.x,f.y,r,f.f,f.l,7);else if(f.hex)triangle(f.x,f.y,r,f.f,f.l,6);else if(f.pent)triangle(f.x,f.y,r,f.f,f.l,5);else if(f.tri)triangle(f.x,f.y,r,f.f,f.l);else if(f.sq)square(f.x,f.y,r,f.f,f.l);else if(f.sk)bshape(f.sk,f.x,f.y,r,f.f,f.l,f.sa);else circle(f.x,f.y,r,f.f,f.l,f.r<R?2:4);
     if(f.blade&&f.ang!==undefined){g.save();g.translate(f.x,f.y);g.rotate(f.ang);bladeSaw(g,0,36,f.f,f.l,time*12);g.restore()}
     if(f.saw){
       g.globalAlpha = Math.max(0, f.a);
@@ -2274,7 +2275,7 @@ function collide(){
   }
 }
 const KEEP='name x y hp xp total lvl pts s chosen chosen2 twin wreck blade trapper spike attract rang drang saw dsaw dback dasher treble storm ultra dtract demo decim fcicle chosen3 skill brave build rel back peaceful pingBase exp kills deaths id vx vy a cd sawAngle hit kick team sticky wind magnet psychic flasher icicle flame blind slow'.split(' ');
-const SHAPE_KEEP='x y hp max total vx vy tpist boss dodec hend dec non sentry sq tri pent hex sept oct rainbow rogue a cd hit'.split(' ');
+const SHAPE_KEEP='x y hp max total vx vy tpist boss trisk dodec hend dec non sentry sq tri pent hex sept oct rainbow rogue a cd hit'.split(' ');
 const live={};let adjFor=null;
 const grab=()=>({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount});
 function put(m,w){mode=m;({tanks,shapes,bullets,ghosts,respawns,feed,gone,time,nextShape,nextJoin,nextLeave,botCount}=w);useWalls()}
@@ -2402,7 +2403,7 @@ function loadWorld(){
   if(w && w.shapes){
     for(const sd of w.shapes){
       const s = {
-        tpist:!!sd.tpist, boss:!!sd.boss, dodec:!!sd.dodec, hend:!!sd.hend, dec:!!sd.dec, non:!!sd.non, sentry:!!sd.sentry,
+        tpist:!!sd.tpist, trisk:!!sd.trisk, boss:!!sd.boss, dodec:!!sd.dodec, hend:!!sd.hend, dec:!!sd.dec, non:!!sd.non, sentry:!!sd.sentry,
         sq:!!sd.sq, tri:!!sd.tri, pent:!!sd.pent, hex:!!sd.hex,
         sept:!!sd.sept, oct:!!sd.oct,
         rainbow:!!sd.rainbow, rogue:!!sd.rogue&&!sd.boss&&!sd.tpist,
@@ -2478,4 +2479,4 @@ requestAnimationFrame(function loop(now){
   if(!$('menu').hidden && now - lastCountUpdate > 100){updateCounts();lastCountUpdate=now;}
   draw();if(!$('pop').hidden||!$('evo').hidden||!$('evo2').hidden||!$('evo3').hidden)spin(now);requestAnimationFrame(loop);
 });
-</script>
+     </script>
